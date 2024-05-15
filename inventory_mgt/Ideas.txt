@@ -1,0 +1,11 @@
+﻿
+        private void RepoLkpPriceName_EditValueChanged(object? sender, EventArgs e)
+        {
+            if (((ItemUnit)gridView1.GetRow(gridView1.FocusedRowHandle)).Prices.Any(n => n.PriceNameID == (Guid)((DevExpress.XtraEditors.Controls.ChangingEventArgs)e).NewValue))
+            {
+                ((ItemUnit)gridView1.GetRow(gridView1.FocusedRowHandle))?.Prices?.Where(n => n.PriceNameID != (Guid)((DevExpress.XtraEditors.Controls.ChangingEventArgs)e).NewValue).ForEach(n => { n.Default = false; });
+                ((ItemUnit)gridView1.GetRow(gridView1.FocusedRowHandle))?.Prices?.Where(n => n.PriceNameID == (Guid)((DevExpress.XtraEditors.Controls.ChangingEventArgs)e).NewValue).ForEach(n => { n.Default = true; });
+                gridControl1.Refresh(); gridControl1.RefreshDataSource(); gridView1.RefreshData();
+                ((System.ComponentModel.CancelEventArgs)e).Cancel = true;
+            }
+        }
