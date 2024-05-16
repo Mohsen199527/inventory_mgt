@@ -337,7 +337,7 @@
             // 
             // gridControl1
             // 
-            gridControl1.EmbeddedNavigator.Margin = new Padding(2, 2, 2, 2);
+            gridControl1.EmbeddedNavigator.Margin = new Padding(2);
             gridControl1.Location = new Point(41, 354);
             gridControl1.MainView = gridView1;
             gridControl1.Name = "gridControl1";
@@ -708,6 +708,8 @@
             // 
             // layoutControlItem1
             // 
+            layoutControlItem1.AppearanceItemCaption.ForeColor = Color.White;
+            layoutControlItem1.AppearanceItemCaption.Options.UseForeColor = true;
             layoutControlItem1.Control = txtItemName;
             layoutControlItem1.Location = new Point(0, 0);
             layoutControlItem1.Name = "layoutControlItem1";
@@ -717,6 +719,8 @@
             // 
             // txtItemCode
             // 
+            txtItemCode.AppearanceItemCaption.ForeColor = Color.White;
+            txtItemCode.AppearanceItemCaption.Options.UseForeColor = true;
             txtItemCode.Control = txtCode;
             txtItemCode.Location = new Point(0, 60);
             txtItemCode.Name = "txtItemCode";
@@ -729,7 +733,7 @@
             tabbedControlGroup1.Location = new Point(0, 272);
             tabbedControlGroup1.Name = "tabbedControlGroup1";
             tabbedControlGroup1.PageImagePosition = DevExpress.XtraTab.TabPageImagePosition.None;
-            tabbedControlGroup1.SelectedTabPage = layoutControlGroup2;
+            tabbedControlGroup1.SelectedTabPage = layoutControlGroup1;
             tabbedControlGroup1.ShowTabHeader = DevExpress.Utils.DefaultBoolean.True;
             tabbedControlGroup1.Size = new Size(775, 408);
             tabbedControlGroup1.TabPages.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { layoutControlGroup1, layoutControlGroup2 });
@@ -828,6 +832,8 @@
             // txtDetails
             // 
             txtDetails.AllowHide = false;
+            txtDetails.AppearanceItemCaption.ForeColor = Color.White;
+            txtDetails.AppearanceItemCaption.Options.UseForeColor = true;
             txtDetails.Control = mDetails;
             txtDetails.Location = new Point(0, 222);
             txtDetails.MaxSize = new Size(0, 100);
@@ -840,6 +846,8 @@
             // 
             // layoutControlItem2
             // 
+            layoutControlItem2.AppearanceItemCaption.ForeColor = Color.White;
+            layoutControlItem2.AppearanceItemCaption.Options.UseForeColor = true;
             layoutControlItem2.Control = lkpCategory;
             layoutControlItem2.Location = new Point(0, 114);
             layoutControlItem2.Name = "layoutControlItem2";
@@ -849,6 +857,8 @@
             // 
             // layoutControlItem4
             // 
+            layoutControlItem4.AppearanceItemCaption.ForeColor = Color.White;
+            layoutControlItem4.AppearanceItemCaption.Options.UseForeColor = true;
             layoutControlItem4.Control = lkpDefaultStore;
             layoutControlItem4.Location = new Point(0, 168);
             layoutControlItem4.Name = "layoutControlItem4";

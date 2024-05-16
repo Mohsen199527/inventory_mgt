@@ -27,6 +27,7 @@ namespace inventory.services
         {
             using (var _db = new AppDBContext())
             {
+
                 await _db.Database.MigrateAsync();
             }
         }

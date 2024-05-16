@@ -18,7 +18,7 @@ namespace inventory.services
             try
             {
                 string json = JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true });
-                File.WriteAllText("E:\\inventory_mgt\\inventory_services\\AppSettings.json", json);
+                File.WriteAllText("D:\\inventory_mgt\\inventory_services\\AppSettings.json", json);
                 return true;
             }
             catch (Exception)
@@ -28,7 +28,7 @@ namespace inventory.services
         }
         public static AppSettings Settings()
         {
-            return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText("E:\\inventory_mgt\\inventory_services\\AppSettings.json"))??new AppSettings();
+            return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText("D:\\inventory_mgt\\inventory_services\\AppSettings.json"))??new AppSettings();
         }
     }
 }

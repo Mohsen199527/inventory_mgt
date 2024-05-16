@@ -18,7 +18,8 @@ namespace inventory.services
         {
             get 
             {
-                return !Authentication?$"Data Source={ServerName};Initial Catalog={DatabaseName};User ID={UserName};Password={Password};":$"Data Source={ServerName};Initial Catalog={DatabaseName};Integrated Security=True;TrustServerCertificate=True;";
+                return  Authentication?$"Data Source={ServerName};Initial Catalog={DatabaseName};User ID={UserName};Password={Password};"
+                       : $"Data Source={ServerName};Initial Catalog={DatabaseName};Integrated Security=True;TrustServerCertificate=True;";
             }
         }
 

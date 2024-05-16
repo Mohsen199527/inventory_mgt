@@ -10,8 +10,8 @@ namespace inventory_mgt
         {
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
-            InitPages();
             UpdateDataBase();
+            InitPages();
             Shared.NavigationFrame = MainNavigation;
             Shared.NavigationFrame.SelectedPage = LoginPage;
             Shared.NavigationPages.Add(LoginPage);

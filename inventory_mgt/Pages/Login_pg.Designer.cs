@@ -86,6 +86,8 @@
             // 
             // lblCreateAccount
             // 
+            lblCreateAccount.Appearance.ForeColor = Color.White;
+            lblCreateAccount.Appearance.Options.UseForeColor = true;
             lblCreateAccount.AppearanceHovered.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold | FontStyle.Underline, GraphicsUnit.Point);
             lblCreateAccount.AppearanceHovered.Options.UseFont = true;
             lblCreateAccount.Cursor = Cursors.Hand;

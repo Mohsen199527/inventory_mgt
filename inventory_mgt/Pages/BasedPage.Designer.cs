@@ -39,6 +39,7 @@
             Navigation_Back.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions1, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, null, -1, false) });
             Navigation_Back.ContentAlignment = ContentAlignment.MiddleLeft;
             Navigation_Back.Dock = DockStyle.Top;
+            Navigation_Back.ForeColor = Color.White;
             Navigation_Back.Location = new Point(0, 0);
             Navigation_Back.Margin = new Padding(4, 5, 4, 5);
             Navigation_Back.Name = "Navigation_Back";
