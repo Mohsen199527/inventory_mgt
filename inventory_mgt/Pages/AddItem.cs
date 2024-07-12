@@ -31,8 +31,10 @@ namespace inventory_mgt.Pages
             txtItemName.DataBindings?.Add(nameof(txtItemName.Text), viewModel, nameof(viewModel.ItemName), true, DataSourceUpdateMode.OnPropertyChanged);
             txtCode.DataBindings?.Add(nameof(txtCode.Text), viewModel, nameof(viewModel.SKU), true, DataSourceUpdateMode.OnPropertyChanged);
             gridControl1.DataBindings?.Add(nameof(gridControl1.DataSource), viewModel, nameof(viewModel.ItemUnits), true, DataSourceUpdateMode.OnPropertyChanged);
-            repoLkpUnitName.DataBindings?.Add(nameof(repoLkpUnitName.Sources), viewModel, nameof(viewModel.Units), true, DataSourceUpdateMode.OnPropertyChanged);
-            repoLkpPriceName.DataBindings?.Add(nameof(repoLkpPriceName.Sources), viewModel, nameof(viewModel.PriceNames), true, DataSourceUpdateMode.OnPropertyChanged);
+            
+            repoLkpUnitName.DataBindings?.Add(nameof(repoLkpUnitName.DataSource), viewModel, nameof(viewModel.Units), true, DataSourceUpdateMode.OnPropertyChanged);
+            repoLkpPriceName.DataBindings?.Add(nameof(repoLkpPriceName.DataSource), viewModel, nameof(viewModel.PriceNames), true, DataSourceUpdateMode.OnPropertyChanged);
+            
             lkpCategory.DataBindings?.Add(nameof(lkpCategory.DataSource), viewModel, nameof(viewModel.Categories), true, DataSourceUpdateMode.OnPropertyChanged);
             lkpDefaultStore.DataBindings?.Add(nameof(lkpDefaultStore.DataSource), viewModel, nameof(viewModel.Stores), true, DataSourceUpdateMode.OnPropertyChanged);
             lkpCategory.DataBindings?.Add(nameof(lkpCategory.EditValue), viewModel, nameof(viewModel.Category), true, DataSourceUpdateMode.OnPropertyChanged);

@@ -53,7 +53,7 @@
             tileItem8 = new DevExpress.XtraEditors.TileItem();
             tileGroup1 = new DevExpress.XtraEditors.TileGroup();
             Item_Tile = new DevExpress.XtraEditors.TileItem();
-            tileItem5 = new DevExpress.XtraEditors.TileItem();
+            Purchase_Tile = new DevExpress.XtraEditors.TileItem();
             Quantity_Tile = new DevExpress.XtraEditors.TileItem();
             Store_Tile = new DevExpress.XtraEditors.TileItem();
             tileItem6 = new DevExpress.XtraEditors.TileItem();
@@ -120,7 +120,7 @@
             // tileGroup1
             // 
             tileGroup1.Items.Add(Item_Tile);
-            tileGroup1.Items.Add(tileItem5);
+            tileGroup1.Items.Add(Purchase_Tile);
             tileGroup1.Items.Add(Quantity_Tile);
             tileGroup1.Items.Add(Store_Tile);
             tileGroup1.Items.Add(tileItem6);
@@ -134,13 +134,13 @@
             Item_Tile.ItemSize = DevExpress.XtraEditors.TileItemSize.Large;
             Item_Tile.Name = "Item_Tile";
             // 
-            // tileItem5
+            // Purchase_Tile
             // 
             tileItemElement23.Text = "مشتريات";
-            tileItem5.Elements.Add(tileItemElement23);
-            tileItem5.Id = 4;
-            tileItem5.ItemSize = DevExpress.XtraEditors.TileItemSize.Large;
-            tileItem5.Name = "tileItem5";
+            Purchase_Tile.Elements.Add(tileItemElement23);
+            Purchase_Tile.Id = 4;
+            Purchase_Tile.ItemSize = DevExpress.XtraEditors.TileItemSize.Large;
+            Purchase_Tile.Name = "Purchase_Tile";
             // 
             // Quantity_Tile
             // 
@@ -304,7 +304,7 @@
         private DevExpress.XtraEditors.TileGroup tileGroup2;
         private DevExpress.XtraEditors.TileItem tileItem4;
         private DevExpress.XtraEditors.TileItem tileItem8;
-        private DevExpress.XtraEditors.TileItem tileItem5;
+        private DevExpress.XtraEditors.TileItem Purchase_Tile;
         private DevExpress.XtraEditors.TileItem tileItem6;
         private DevExpress.XtraEditors.TileItem Item_Tile;
         private DevExpress.XtraEditors.TileItem Unit_Tile;

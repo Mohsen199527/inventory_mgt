@@ -48,23 +48,6 @@
             txtItemName = new DevExpress.XtraEditors.TextEdit();
             txtCode = new DevExpress.XtraEditors.TextEdit();
             mDetails = new DevExpress.XtraEditors.MemoEdit();
-            gridControl1 = new DevExpress.XtraGrid.GridControl();
-            gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
-            gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
-            gridColumn2 = new DevExpress.XtraGrid.Columns.GridColumn();
-            gridColumn3 = new DevExpress.XtraGrid.Columns.GridColumn();
-            repoLkpUnitName = new Controls.CustomRepoLookupEdit();
-            gridColumn4 = new DevExpress.XtraGrid.Columns.GridColumn();
-            repositoryItemCalcEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemCalcEdit();
-            gridColumn5 = new DevExpress.XtraGrid.Columns.GridColumn();
-            repoLkpPriceName = new Controls.CustomRepoLookupEdit();
-            gridColumn6 = new DevExpress.XtraGrid.Columns.GridColumn();
-            gridColumn7 = new DevExpress.XtraGrid.Columns.GridColumn();
-            gridColumn8 = new DevExpress.XtraGrid.Columns.GridColumn();
-            gridColumn9 = new DevExpress.XtraGrid.Columns.GridColumn();
-            repositoryItemButtonEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
-            gridColumn10 = new DevExpress.XtraGrid.Columns.GridColumn();
-            repositoryItemButtonEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
             lkpModels = new DevExpress.XtraEditors.SearchLookUpEdit();
             gridView7 = new DevExpress.XtraGrid.Views.Grid.GridView();
             lkpCompany = new Controls.CustomSearchLookupEdit();
@@ -84,12 +67,27 @@
             gridColumn18 = new DevExpress.XtraGrid.Columns.GridColumn();
             gridColumn19 = new DevExpress.XtraGrid.Columns.GridColumn();
             tglHasVariant = new DevExpress.XtraEditors.ToggleSwitch();
+            gridControl1 = new DevExpress.XtraGrid.GridControl();
+            gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
+            gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
+            gridColumn2 = new DevExpress.XtraGrid.Columns.GridColumn();
+            gridColumn3 = new DevExpress.XtraGrid.Columns.GridColumn();
+            repoLkpUnitName = new Controls.CustomRepoLookupEdit();
+            gridColumn4 = new DevExpress.XtraGrid.Columns.GridColumn();
+            repositoryItemCalcEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemCalcEdit();
+            gridColumn5 = new DevExpress.XtraGrid.Columns.GridColumn();
+            repoLkpPriceName = new Controls.CustomRepoLookupEdit();
+            gridColumn6 = new DevExpress.XtraGrid.Columns.GridColumn();
+            gridColumn7 = new DevExpress.XtraGrid.Columns.GridColumn();
+            gridColumn8 = new DevExpress.XtraGrid.Columns.GridColumn();
+            gridColumn9 = new DevExpress.XtraGrid.Columns.GridColumn();
+            repositoryItemButtonEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
+            gridColumn10 = new DevExpress.XtraGrid.Columns.GridColumn();
+            repositoryItemButtonEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
             Root = new DevExpress.XtraLayout.LayoutControlGroup();
             layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             txtItemCode = new DevExpress.XtraLayout.LayoutControlItem();
             tabbedControlGroup1 = new DevExpress.XtraLayout.TabbedControlGroup();
-            layoutControlGroup2 = new DevExpress.XtraLayout.LayoutControlGroup();
-            layoutControlItem3 = new DevExpress.XtraLayout.LayoutControlItem();
             layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
             emptySpaceItem1 = new DevExpress.XtraLayout.EmptySpaceItem();
             layoutControlItem5 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -98,6 +96,8 @@
             layoutControlItem8 = new DevExpress.XtraLayout.LayoutControlItem();
             layoutControlItem9 = new DevExpress.XtraLayout.LayoutControlItem();
             layoutControlItem10 = new DevExpress.XtraLayout.LayoutControlItem();
+            layoutControlGroup2 = new DevExpress.XtraLayout.LayoutControlGroup();
+            layoutControlItem3 = new DevExpress.XtraLayout.LayoutControlItem();
             txtDetails = new DevExpress.XtraLayout.LayoutControlItem();
             layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
             layoutControlItem4 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -112,13 +112,6 @@
             ((System.ComponentModel.ISupportInitialize)txtItemName.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)txtCode.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)mDetails.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridControl1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)repoLkpUnitName).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)repositoryItemCalcEdit1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)repoLkpPriceName).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)repositoryItemButtonEdit1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)repositoryItemButtonEdit2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)lkpModels.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)lkpCompany.Properties).BeginInit();
@@ -130,12 +123,17 @@
             ((System.ComponentModel.ISupportInitialize)lkpSize.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)tglHasVariant.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridControl1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)repoLkpUnitName).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)repositoryItemCalcEdit1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)repoLkpPriceName).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)repositoryItemButtonEdit1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)repositoryItemButtonEdit2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Root).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)txtItemCode).BeginInit();
             ((System.ComponentModel.ISupportInitialize)tabbedControlGroup1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlGroup2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlItem3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlGroup1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem5).BeginInit();
@@ -144,6 +142,8 @@
             ((System.ComponentModel.ISupportInitialize)layoutControlItem8).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem9).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem10).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlGroup2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlItem3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)txtDetails).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem4).BeginInit();
@@ -179,13 +179,13 @@
             layoutControl1.Controls.Add(txtItemName);
             layoutControl1.Controls.Add(txtCode);
             layoutControl1.Controls.Add(mDetails);
-            layoutControl1.Controls.Add(gridControl1);
             layoutControl1.Controls.Add(lkpModels);
             layoutControl1.Controls.Add(lkpCompany);
             layoutControl1.Controls.Add(lkpOrigin);
             layoutControl1.Controls.Add(lkpColors);
             layoutControl1.Controls.Add(lkpSize);
             layoutControl1.Controls.Add(tglHasVariant);
+            layoutControl1.Controls.Add(gridControl1);
             layoutControl1.Dock = DockStyle.Fill;
             layoutControl1.Location = new Point(0, 0);
             layoutControl1.Margin = new Padding(4, 5, 4, 5);
@@ -334,179 +334,6 @@
             mDetails.Size = new Size(659, 46);
             mDetails.StyleController = layoutControl1;
             mDetails.TabIndex = 5;
-            // 
-            // gridControl1
-            // 
-            gridControl1.EmbeddedNavigator.Margin = new Padding(2);
-            gridControl1.Location = new Point(41, 354);
-            gridControl1.MainView = gridView1;
-            gridControl1.Name = "gridControl1";
-            gridControl1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repositoryItemCalcEdit1, repositoryItemButtonEdit1, repositoryItemButtonEdit2, repoLkpUnitName, repoLkpPriceName });
-            gridControl1.Size = new Size(747, 322);
-            gridControl1.TabIndex = 1;
-            gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView1 });
-            // 
-            // gridView1
-            // 
-            gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { gridColumn1, gridColumn2, gridColumn3, gridColumn4, gridColumn5, gridColumn6, gridColumn7, gridColumn8, gridColumn9, gridColumn10 });
-            gridView1.DetailHeight = 349;
-            gridView1.GridControl = gridControl1;
-            gridView1.HorzScrollVisibility = DevExpress.XtraGrid.Views.Base.ScrollVisibility.Always;
-            gridView1.Name = "gridView1";
-            gridView1.NewItemRowText = "اضافة وحدة جديدة";
-            gridView1.OptionsBehavior.AllowAddRows = DevExpress.Utils.DefaultBoolean.True;
-            gridView1.OptionsBehavior.AllowDeleteRows = DevExpress.Utils.DefaultBoolean.True;
-            gridView1.OptionsNavigation.AutoFocusNewRow = true;
-            gridView1.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Top;
-            gridView1.OptionsView.ShowGroupPanel = false;
-            gridView1.OptionsView.ShowIndicator = false;
-            // 
-            // gridColumn1
-            // 
-            gridColumn1.Caption = "gridColumn1";
-            gridColumn1.FieldName = "ID";
-            gridColumn1.MinWidth = 19;
-            gridColumn1.Name = "gridColumn1";
-            // 
-            // gridColumn2
-            // 
-            gridColumn2.Caption = "gridColumn1";
-            gridColumn2.FieldName = "Item";
-            gridColumn2.MinWidth = 19;
-            gridColumn2.Name = "gridColumn2";
-            // 
-            // gridColumn3
-            // 
-            gridColumn3.Caption = "اسم الوحدة";
-            gridColumn3.ColumnEdit = repoLkpUnitName;
-            gridColumn3.FieldName = "UnitID";
-            gridColumn3.MinWidth = 19;
-            gridColumn3.Name = "gridColumn3";
-            gridColumn3.Visible = true;
-            gridColumn3.VisibleIndex = 0;
-            gridColumn3.Width = 241;
-            // 
-            // repoLkpUnitName
-            // 
-            repoLkpUnitName.AutoHeight = false;
-            repoLkpUnitName.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo), new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Plus) });
-            repoLkpUnitName.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] { new DevExpress.XtraEditors.Controls.LookUpColumnInfo("ID", "ID", 19, DevExpress.Utils.FormatType.None, "", false, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default), new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Name", "الوحدة", 19, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default) });
-            repoLkpUnitName.DisplayMember = "Name";
-            repoLkpUnitName.Name = "repoLkpUnitName";
-            repoLkpUnitName.NullText = "اختر الوحدة";
-            repoLkpUnitName.Sources = null;
-            repoLkpUnitName.ValueMember = "ID";
-            // 
-            // gridColumn4
-            // 
-            gridColumn4.Caption = "المعامل";
-            gridColumn4.ColumnEdit = repositoryItemCalcEdit1;
-            gridColumn4.FieldName = "Factor";
-            gridColumn4.MinWidth = 19;
-            gridColumn4.Name = "gridColumn4";
-            gridColumn4.Visible = true;
-            gridColumn4.VisibleIndex = 2;
-            gridColumn4.Width = 102;
-            // 
-            // repositoryItemCalcEdit1
-            // 
-            repositoryItemCalcEdit1.AutoHeight = false;
-            repositoryItemCalcEdit1.BeepOnError = true;
-            repositoryItemCalcEdit1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            repositoryItemCalcEdit1.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            repositoryItemCalcEdit1.EditFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            repositoryItemCalcEdit1.MaskSettings.Set("mask", "f");
-            repositoryItemCalcEdit1.Name = "repositoryItemCalcEdit1";
-            repositoryItemCalcEdit1.UseMaskAsDisplayFormat = true;
-            // 
-            // gridColumn5
-            // 
-            gridColumn5.Caption = "السعر";
-            gridColumn5.ColumnEdit = repoLkpPriceName;
-            gridColumn5.FieldName = "DefaultPrice.PriceNameID";
-            gridColumn5.MinWidth = 19;
-            gridColumn5.Name = "gridColumn5";
-            gridColumn5.Visible = true;
-            gridColumn5.VisibleIndex = 3;
-            gridColumn5.Width = 175;
-            // 
-            // repoLkpPriceName
-            // 
-            repoLkpPriceName.AutoHeight = false;
-            repoLkpPriceName.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo), new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Plus) });
-            repoLkpPriceName.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] { new DevExpress.XtraEditors.Controls.LookUpColumnInfo("ID", "ID", 19, DevExpress.Utils.FormatType.None, "", false, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default), new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Name", "سعر", 19, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default) });
-            repoLkpPriceName.DisplayMember = "Name";
-            repoLkpPriceName.Name = "repoLkpPriceName";
-            repoLkpPriceName.NullText = "اختر سعر";
-            repoLkpPriceName.Sources = null;
-            repoLkpPriceName.ValueMember = "ID";
-            // 
-            // gridColumn6
-            // 
-            gridColumn6.Caption = "القيمة";
-            gridColumn6.ColumnEdit = repositoryItemCalcEdit1;
-            gridColumn6.FieldName = "DefaultPrice.Value";
-            gridColumn6.MinWidth = 19;
-            gridColumn6.Name = "gridColumn6";
-            gridColumn6.Visible = true;
-            gridColumn6.VisibleIndex = 4;
-            gridColumn6.Width = 121;
-            // 
-            // gridColumn7
-            // 
-            gridColumn7.Caption = "تخفيض";
-            gridColumn7.ColumnEdit = repositoryItemCalcEdit1;
-            gridColumn7.FieldName = "DefaultPrice.Discount";
-            gridColumn7.MinWidth = 19;
-            gridColumn7.Name = "gridColumn7";
-            gridColumn7.Visible = true;
-            gridColumn7.VisibleIndex = 5;
-            gridColumn7.Width = 112;
-            // 
-            // gridColumn8
-            // 
-            gridColumn8.Caption = "باركود";
-            gridColumn8.FieldName = "BarCode";
-            gridColumn8.MinWidth = 19;
-            gridColumn8.Name = "gridColumn8";
-            gridColumn8.Visible = true;
-            gridColumn8.VisibleIndex = 1;
-            gridColumn8.Width = 189;
-            // 
-            // gridColumn9
-            // 
-            gridColumn9.ColumnEdit = repositoryItemButtonEdit1;
-            gridColumn9.MinWidth = 19;
-            gridColumn9.Name = "gridColumn9";
-            gridColumn9.Visible = true;
-            gridColumn9.VisibleIndex = 6;
-            gridColumn9.Width = 70;
-            // 
-            // repositoryItemButtonEdit1
-            // 
-            repositoryItemButtonEdit1.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
-            repositoryItemButtonEdit1.AutoHeight = false;
-            repositoryItemButtonEdit1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Plus) });
-            repositoryItemButtonEdit1.ContextImageOptions.AllowChangeAnimation = DevExpress.Utils.DefaultBoolean.True;
-            repositoryItemButtonEdit1.ContextImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
-            repositoryItemButtonEdit1.Name = "repositoryItemButtonEdit1";
-            repositoryItemButtonEdit1.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
-            // 
-            // gridColumn10
-            // 
-            gridColumn10.ColumnEdit = repositoryItemButtonEdit2;
-            gridColumn10.MinWidth = 19;
-            gridColumn10.Name = "gridColumn10";
-            gridColumn10.Visible = true;
-            gridColumn10.VisibleIndex = 7;
-            gridColumn10.Width = 61;
-            // 
-            // repositoryItemButtonEdit2
-            // 
-            repositoryItemButtonEdit2.AutoHeight = false;
-            repositoryItemButtonEdit2.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Delete) });
-            repositoryItemButtonEdit2.Name = "repositoryItemButtonEdit2";
-            repositoryItemButtonEdit2.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             // 
             // lkpModels
             // 
@@ -697,6 +524,179 @@
             tglHasVariant.StyleController = layoutControl1;
             tglHasVariant.TabIndex = 9;
             // 
+            // gridControl1
+            // 
+            gridControl1.EmbeddedNavigator.Margin = new Padding(2);
+            gridControl1.Location = new Point(41, 354);
+            gridControl1.MainView = gridView1;
+            gridControl1.Name = "gridControl1";
+            gridControl1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repositoryItemCalcEdit1, repositoryItemButtonEdit1, repositoryItemButtonEdit2, repoLkpUnitName, repoLkpPriceName });
+            gridControl1.Size = new Size(747, 322);
+            gridControl1.TabIndex = 1;
+            gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView1 });
+            // 
+            // gridView1
+            // 
+            gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { gridColumn1, gridColumn2, gridColumn3, gridColumn4, gridColumn5, gridColumn6, gridColumn7, gridColumn8, gridColumn9, gridColumn10 });
+            gridView1.DetailHeight = 349;
+            gridView1.GridControl = gridControl1;
+            gridView1.HorzScrollVisibility = DevExpress.XtraGrid.Views.Base.ScrollVisibility.Always;
+            gridView1.Name = "gridView1";
+            gridView1.NewItemRowText = "اضافة وحدة جديدة";
+            gridView1.OptionsBehavior.AllowAddRows = DevExpress.Utils.DefaultBoolean.True;
+            gridView1.OptionsBehavior.AllowDeleteRows = DevExpress.Utils.DefaultBoolean.True;
+            gridView1.OptionsNavigation.AutoFocusNewRow = true;
+            gridView1.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Top;
+            gridView1.OptionsView.ShowGroupPanel = false;
+            gridView1.OptionsView.ShowIndicator = false;
+            // 
+            // gridColumn1
+            // 
+            gridColumn1.Caption = "gridColumn1";
+            gridColumn1.FieldName = "ID";
+            gridColumn1.MinWidth = 19;
+            gridColumn1.Name = "gridColumn1";
+            // 
+            // gridColumn2
+            // 
+            gridColumn2.Caption = "gridColumn1";
+            gridColumn2.FieldName = "Item";
+            gridColumn2.MinWidth = 19;
+            gridColumn2.Name = "gridColumn2";
+            // 
+            // gridColumn3
+            // 
+            gridColumn3.Caption = "اسم الوحدة";
+            gridColumn3.ColumnEdit = repoLkpUnitName;
+            gridColumn3.FieldName = "UnitID";
+            gridColumn3.MinWidth = 19;
+            gridColumn3.Name = "gridColumn3";
+            gridColumn3.Visible = true;
+            gridColumn3.VisibleIndex = 0;
+            gridColumn3.Width = 241;
+            // 
+            // repoLkpUnitName
+            // 
+            repoLkpUnitName.AutoHeight = false;
+            repoLkpUnitName.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo), new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Plus) });
+            repoLkpUnitName.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] { new DevExpress.XtraEditors.Controls.LookUpColumnInfo("ID", "ID", 19, DevExpress.Utils.FormatType.None, "", false, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default), new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Name", "الوحدة", 19, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default) });
+            repoLkpUnitName.DisplayMember = "Name";
+            repoLkpUnitName.Name = "repoLkpUnitName";
+            repoLkpUnitName.NullText = "اختر الوحدة";
+            repoLkpUnitName.Sources = null;
+            repoLkpUnitName.ValueMember = "ID";
+            // 
+            // gridColumn4
+            // 
+            gridColumn4.Caption = "المعامل";
+            gridColumn4.ColumnEdit = repositoryItemCalcEdit1;
+            gridColumn4.FieldName = "Factor";
+            gridColumn4.MinWidth = 19;
+            gridColumn4.Name = "gridColumn4";
+            gridColumn4.Visible = true;
+            gridColumn4.VisibleIndex = 2;
+            gridColumn4.Width = 102;
+            // 
+            // repositoryItemCalcEdit1
+            // 
+            repositoryItemCalcEdit1.AutoHeight = false;
+            repositoryItemCalcEdit1.BeepOnError = true;
+            repositoryItemCalcEdit1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            repositoryItemCalcEdit1.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            repositoryItemCalcEdit1.EditFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            repositoryItemCalcEdit1.MaskSettings.Set("mask", "f");
+            repositoryItemCalcEdit1.Name = "repositoryItemCalcEdit1";
+            repositoryItemCalcEdit1.UseMaskAsDisplayFormat = true;
+            // 
+            // gridColumn5
+            // 
+            gridColumn5.Caption = "السعر";
+            gridColumn5.ColumnEdit = repoLkpPriceName;
+            gridColumn5.FieldName = "DefaultPrice.PriceNameID";
+            gridColumn5.MinWidth = 19;
+            gridColumn5.Name = "gridColumn5";
+            gridColumn5.Visible = true;
+            gridColumn5.VisibleIndex = 3;
+            gridColumn5.Width = 175;
+            // 
+            // repoLkpPriceName
+            // 
+            repoLkpPriceName.AutoHeight = false;
+            repoLkpPriceName.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo), new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Plus) });
+            repoLkpPriceName.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] { new DevExpress.XtraEditors.Controls.LookUpColumnInfo("ID", "ID", 19, DevExpress.Utils.FormatType.None, "", false, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default), new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Name", "سعر", 19, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Default, DevExpress.Data.ColumnSortOrder.None, DevExpress.Utils.DefaultBoolean.Default) });
+            repoLkpPriceName.DisplayMember = "Name";
+            repoLkpPriceName.Name = "repoLkpPriceName";
+            repoLkpPriceName.NullText = "اختر سعر";
+            repoLkpPriceName.Sources = null;
+            repoLkpPriceName.ValueMember = "ID";
+            // 
+            // gridColumn6
+            // 
+            gridColumn6.Caption = "القيمة";
+            gridColumn6.ColumnEdit = repositoryItemCalcEdit1;
+            gridColumn6.FieldName = "DefaultPrice.Value";
+            gridColumn6.MinWidth = 19;
+            gridColumn6.Name = "gridColumn6";
+            gridColumn6.Visible = true;
+            gridColumn6.VisibleIndex = 4;
+            gridColumn6.Width = 121;
+            // 
+            // gridColumn7
+            // 
+            gridColumn7.Caption = "تخفيض";
+            gridColumn7.ColumnEdit = repositoryItemCalcEdit1;
+            gridColumn7.FieldName = "DefaultPrice.Discount";
+            gridColumn7.MinWidth = 19;
+            gridColumn7.Name = "gridColumn7";
+            gridColumn7.Visible = true;
+            gridColumn7.VisibleIndex = 5;
+            gridColumn7.Width = 112;
+            // 
+            // gridColumn8
+            // 
+            gridColumn8.Caption = "باركود";
+            gridColumn8.FieldName = "BarCode";
+            gridColumn8.MinWidth = 19;
+            gridColumn8.Name = "gridColumn8";
+            gridColumn8.Visible = true;
+            gridColumn8.VisibleIndex = 1;
+            gridColumn8.Width = 189;
+            // 
+            // gridColumn9
+            // 
+            gridColumn9.ColumnEdit = repositoryItemButtonEdit1;
+            gridColumn9.MinWidth = 19;
+            gridColumn9.Name = "gridColumn9";
+            gridColumn9.Visible = true;
+            gridColumn9.VisibleIndex = 6;
+            gridColumn9.Width = 70;
+            // 
+            // repositoryItemButtonEdit1
+            // 
+            repositoryItemButtonEdit1.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
+            repositoryItemButtonEdit1.AutoHeight = false;
+            repositoryItemButtonEdit1.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Plus) });
+            repositoryItemButtonEdit1.ContextImageOptions.AllowChangeAnimation = DevExpress.Utils.DefaultBoolean.True;
+            repositoryItemButtonEdit1.ContextImageOptions.AllowGlyphSkinning = DevExpress.Utils.DefaultBoolean.True;
+            repositoryItemButtonEdit1.Name = "repositoryItemButtonEdit1";
+            repositoryItemButtonEdit1.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
+            // 
+            // gridColumn10
+            // 
+            gridColumn10.ColumnEdit = repositoryItemButtonEdit2;
+            gridColumn10.MinWidth = 19;
+            gridColumn10.Name = "gridColumn10";
+            gridColumn10.Visible = true;
+            gridColumn10.VisibleIndex = 7;
+            gridColumn10.Width = 61;
+            // 
+            // repositoryItemButtonEdit2
+            // 
+            repositoryItemButtonEdit2.AutoHeight = false;
+            repositoryItemButtonEdit2.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Delete) });
+            repositoryItemButtonEdit2.Name = "repositoryItemButtonEdit2";
+            repositoryItemButtonEdit2.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
+            // 
             // Root
             // 
             Root.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
@@ -740,23 +740,6 @@
             tabbedControlGroup1.Text = "بيانات تفصيلية";
             tabbedControlGroup1.TextLocation = DevExpress.Utils.Locations.Default;
             tabbedControlGroup1.Transition.AllowTransition = DevExpress.Utils.DefaultBoolean.True;
-            // 
-            // layoutControlGroup2
-            // 
-            layoutControlGroup2.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { layoutControlItem3 });
-            layoutControlGroup2.Location = new Point(0, 0);
-            layoutControlGroup2.Name = "layoutControlGroup2";
-            layoutControlGroup2.Size = new Size(751, 326);
-            layoutControlGroup2.Text = "الوحدات و اسعارها";
-            // 
-            // layoutControlItem3
-            // 
-            layoutControlItem3.Control = gridControl1;
-            layoutControlItem3.Location = new Point(0, 0);
-            layoutControlItem3.Name = "layoutControlItem3";
-            layoutControlItem3.Size = new Size(751, 326);
-            layoutControlItem3.TextSize = new Size(0, 0);
-            layoutControlItem3.TextVisible = false;
             // 
             // layoutControlGroup1
             // 
@@ -829,6 +812,23 @@
             layoutControlItem10.Text = "موديل";
             layoutControlItem10.TextSize = new Size(100, 20);
             // 
+            // layoutControlGroup2
+            // 
+            layoutControlGroup2.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { layoutControlItem3 });
+            layoutControlGroup2.Location = new Point(0, 0);
+            layoutControlGroup2.Name = "layoutControlGroup2";
+            layoutControlGroup2.Size = new Size(751, 326);
+            layoutControlGroup2.Text = "الوحدات و اسعارها";
+            // 
+            // layoutControlItem3
+            // 
+            layoutControlItem3.Control = gridControl1;
+            layoutControlItem3.Location = new Point(0, 0);
+            layoutControlItem3.Name = "layoutControlItem3";
+            layoutControlItem3.Size = new Size(751, 326);
+            layoutControlItem3.TextSize = new Size(0, 0);
+            layoutControlItem3.TextVisible = false;
+            // 
             // txtDetails
             // 
             txtDetails.AllowHide = false;
@@ -886,13 +886,6 @@
             ((System.ComponentModel.ISupportInitialize)txtItemName.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtCode.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)mDetails.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridControl1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridView1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)repoLkpUnitName).EndInit();
-            ((System.ComponentModel.ISupportInitialize)repositoryItemCalcEdit1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)repoLkpPriceName).EndInit();
-            ((System.ComponentModel.ISupportInitialize)repositoryItemButtonEdit1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)repositoryItemButtonEdit2).EndInit();
             ((System.ComponentModel.ISupportInitialize)lkpModels.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridView7).EndInit();
             ((System.ComponentModel.ISupportInitialize)lkpCompany.Properties).EndInit();
@@ -904,12 +897,17 @@
             ((System.ComponentModel.ISupportInitialize)lkpSize.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridView3).EndInit();
             ((System.ComponentModel.ISupportInitialize)tglHasVariant.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridControl1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)repoLkpUnitName).EndInit();
+            ((System.ComponentModel.ISupportInitialize)repositoryItemCalcEdit1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)repoLkpPriceName).EndInit();
+            ((System.ComponentModel.ISupportInitialize)repositoryItemButtonEdit1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)repositoryItemButtonEdit2).EndInit();
             ((System.ComponentModel.ISupportInitialize)Root).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem1).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtItemCode).EndInit();
             ((System.ComponentModel.ISupportInitialize)tabbedControlGroup1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlGroup2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)layoutControlItem3).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlGroup1).EndInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem1).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem5).EndInit();
@@ -918,6 +916,8 @@
             ((System.ComponentModel.ISupportInitialize)layoutControlItem8).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem9).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem10).EndInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlGroup2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlItem3).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtDetails).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem2).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem4).EndInit();

@@ -25,6 +25,7 @@ namespace inventory_mgt
             Shared.NavigationPages.Add(SizePage);
             Shared.NavigationPages.Add(OriginPage);
             Shared.NavigationPages.Add(CompanyPage);
+            Shared.NavigationPages.Add(PurchasePage);
             Buttons_UI.ButtonClick += Buttons_UI_ButtonClick;
             //Container<XtraUserControl> uxContainer = new Container<XtraUserControl>();
             ////// var _t = new Item<Login_pg>();
@@ -131,6 +132,10 @@ namespace inventory_mgt
                 Docking(DockStyle.Fill).
                 BuildPage());
 
+            PurchasePage.Controls.Add(PageBuilder<Purchases_pg>.
+                GetPageBuilder().
+                Docking(DockStyle.Fill).
+                BuildPage());
         }
 
         private async void UpdateDataBase()

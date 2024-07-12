@@ -22,6 +22,8 @@ namespace inventory.services
        public DbSet<ItemSize> ItemSizes { get; set; }
        public DbSet<Company> Companies { get; set; }
        public DbSet<Origin> Origins { get; set; }
+       public DbSet<Purchase> Purchases { get; set; }
+       public DbSet<PurchaseLine> PurchaseLines { get; set; }
 
         public async Task Migrate()
         {
@@ -37,6 +39,17 @@ namespace inventory.services
             modelBuilder.Entity<Unit>().
                 HasMany(n => n.ItemUnits).
                 WithOne(unt => unt.Unit).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Item>()
+                .HasMany(i => i.Units)
+                .WithOne(u => u.Item)
+                .HasForeignKey(u => u.ItemID)
+                .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<ItemUnit>()
+                .HasMany(i => i.Prices)
+                .WithOne(p => p.ItemUnit)
+                .HasForeignKey(u => u.ItemUnitID)
+                .OnDelete(DeleteBehavior.Cascade);
+            //modelBuilder.Entity<PurchaseLine>().HasOne(n=> n.ItemUnit).WithMany(iu=> iu.)
         }
     }
 }

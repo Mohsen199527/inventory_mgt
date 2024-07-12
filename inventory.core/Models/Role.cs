@@ -9,4 +9,5 @@ namespace inventory.core.Models
         public Guid UserId { get; set; }
         public string? RoleName { get; set; }
     }
+
 }

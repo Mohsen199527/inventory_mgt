@@ -5,7 +5,7 @@ namespace inventory.core.Models
     {
         [Key]
         public Guid ID { get; set; }
-        public string Code { get; set; }
+        public string? Code { get; set; }
         public DateTime InvoiceDate { get; set; }
         public decimal Total { get; set; }
         public Guid SupplierID { get; set; }

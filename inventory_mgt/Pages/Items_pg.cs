@@ -65,7 +65,6 @@ namespace inventory_mgt.Pages
             {
                 Shared.ShowMessage(ex.Message);
             }
-
         }
 
         private void InitTileBars()

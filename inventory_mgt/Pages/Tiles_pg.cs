@@ -46,6 +46,11 @@
                 Shared.NavigationFrame!.SelectedPage = Shared.NavigationPages[10];
             };
 
+            Purchase_Tile.ItemClick += (object sender, DevExpress.XtraEditors.TileItemEventArgs e) =>
+            {
+                Shared.NavigationFrame!.SelectedPage = Shared.NavigationPages[11];
+            };
+
         }
 
     }

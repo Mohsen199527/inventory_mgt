@@ -28,31 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions1 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
+            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions3 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Main));
-            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions2 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
+            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions4 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
             Buttons_UI = new DevExpress.XtraBars.Docking2010.WindowsUIButtonPanel();
             MainNavigation = new DevExpress.XtraBars.Navigation.NavigationFrame();
             LoginPage = new DevExpress.XtraBars.Navigation.NavigationPage();
+            ColorPage = new DevExpress.XtraBars.Navigation.NavigationPage();
             ItemPage = new DevExpress.XtraBars.Navigation.NavigationPage();
             TilesPage = new DevExpress.XtraBars.Navigation.NavigationPage();
             CreateUserAccountPage = new DevExpress.XtraBars.Navigation.NavigationPage();
             StorePage = new DevExpress.XtraBars.Navigation.NavigationPage();
             UnitPage = new DevExpress.XtraBars.Navigation.NavigationPage();
             CategoryPage = new DevExpress.XtraBars.Navigation.NavigationPage();
-            ColorPage = new DevExpress.XtraBars.Navigation.NavigationPage();
             SizePage = new DevExpress.XtraBars.Navigation.NavigationPage();
             OriginPage = new DevExpress.XtraBars.Navigation.NavigationPage();
             CompanyPage = new DevExpress.XtraBars.Navigation.NavigationPage();
+            PurchasePage = new DevExpress.XtraBars.Navigation.NavigationPage();
             ((System.ComponentModel.ISupportInitialize)MainNavigation).BeginInit();
             MainNavigation.SuspendLayout();
             SuspendLayout();
             // 
             // Buttons_UI
             // 
-            windowsuiButtonImageOptions1.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions1.SvgImage");
-            windowsuiButtonImageOptions2.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions2.SvgImage");
-            Buttons_UI.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("مستخدم", true, windowsuiButtonImageOptions1, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, (short)1, -1, false), new DevExpress.XtraBars.Docking2010.WindowsUIButton("اعدادات", true, windowsuiButtonImageOptions2, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, (short)2, -1, false) });
+            windowsuiButtonImageOptions3.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions3.SvgImage");
+            windowsuiButtonImageOptions4.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions4.SvgImage");
+            Buttons_UI.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("مستخدم", true, windowsuiButtonImageOptions3, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, (short)1, -1, false), new DevExpress.XtraBars.Docking2010.WindowsUIButton("اعدادات", true, windowsuiButtonImageOptions4, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, (short)2, -1, false) });
             Buttons_UI.ContentAlignment = ContentAlignment.MiddleLeft;
             Buttons_UI.Dock = DockStyle.Top;
             Buttons_UI.Location = new Point(0, 0);
@@ -75,10 +76,11 @@
             MainNavigation.Controls.Add(SizePage);
             MainNavigation.Controls.Add(OriginPage);
             MainNavigation.Controls.Add(CompanyPage);
+            MainNavigation.Controls.Add(PurchasePage);
             MainNavigation.Dock = DockStyle.Fill;
             MainNavigation.Location = new Point(0, 77);
             MainNavigation.Name = "MainNavigation";
-            MainNavigation.Pages.AddRange(new DevExpress.XtraBars.Navigation.NavigationPageBase[] { LoginPage, TilesPage, CreateUserAccountPage, StorePage, UnitPage, CategoryPage, ItemPage, ColorPage, SizePage, OriginPage, CompanyPage });
+            MainNavigation.Pages.AddRange(new DevExpress.XtraBars.Navigation.NavigationPageBase[] { LoginPage, TilesPage, CreateUserAccountPage, StorePage, UnitPage, CategoryPage, ItemPage, ColorPage, SizePage, OriginPage, CompanyPage, PurchasePage });
             MainNavigation.SelectedPage = LoginPage;
             MainNavigation.Size = new Size(742, 317);
             MainNavigation.TabIndex = 2;
@@ -89,6 +91,12 @@
             LoginPage.Caption = "LoginPage";
             LoginPage.Name = "LoginPage";
             LoginPage.Size = new Size(742, 317);
+            // 
+            // ColorPage
+            // 
+            ColorPage.Caption = "ColorPage";
+            ColorPage.Name = "ColorPage";
+            ColorPage.Size = new Size(742, 317);
             // 
             // ItemPage
             // 
@@ -126,26 +134,28 @@
             CategoryPage.Name = "CategoryPage";
             CategoryPage.Size = new Size(742, 317);
             // 
-            // ColorPage
-            // 
-            ColorPage.Caption = "ColorPage";
-            ColorPage.Name = "ColorPage";
-            ColorPage.Size = new Size(742, 317);
-            // 
             // SizePage
             // 
+            SizePage.Caption = "SizePage";
             SizePage.Name = "SizePage";
             SizePage.Size = new Size(742, 317);
             // 
             // OriginPage
             // 
+            OriginPage.Caption = "OriginPage";
             OriginPage.Name = "OriginPage";
             OriginPage.Size = new Size(742, 317);
             // 
             // CompanyPage
             // 
+            CompanyPage.Caption = "CompanyPage";
             CompanyPage.Name = "CompanyPage";
             CompanyPage.Size = new Size(742, 317);
+            // 
+            // PurchasePage
+            // 
+            PurchasePage.Name = "PurchasePage";
+            PurchasePage.Size = new Size(742, 317);
             // 
             // Main
             // 
@@ -178,5 +188,6 @@
         private DevExpress.XtraBars.Navigation.NavigationPage SizePage;
         private DevExpress.XtraBars.Navigation.NavigationPage OriginPage;
         private DevExpress.XtraBars.Navigation.NavigationPage CompanyPage;
+        private DevExpress.XtraBars.Navigation.NavigationPage PurchasePage;
     }
 }
