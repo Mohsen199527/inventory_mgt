@@ -1,16 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace inventory.core.Models
 {
-    public class PurchaseLine : INotifyPropertyChanged, IEquatable<PurchaseLine?>
+    public class PurchaseLine //: INotifyPropertyChanged, IEquatable<PurchaseLine?>
     {
         private Guid _id;
         private Guid _purchaseId;
@@ -19,6 +14,7 @@ namespace inventory.core.Models
         private decimal _quantity = 1;
         private decimal _price;
         private decimal _discount;
+        private decimal _convertPrice;
         private Guid _storeId;
         private DateTime _expireDate;
         private ItemUnit? _itemUnit;
@@ -110,9 +106,7 @@ namespace inventory.core.Models
 
         public PurchaseLine()
         {
-            //this.ItemUnit = new();
-            //this.ItemUnit.Item = new();
-            //this.Store = new();
+
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
@@ -130,57 +124,57 @@ namespace inventory.core.Models
             return true;
         }
 
-        public override bool Equals(object? obj)
-        {
-            return Equals(obj as PurchaseLine);
-        }
+        //public override bool Equals(object? obj)
+        //{
+        //    return Equals(obj as PurchaseLine);
+        //}
 
-        public bool Equals(PurchaseLine? other)
-        {
-            return other is not null &&
-                   EqualityComparer<ItemUnit?>.Default.Equals(_itemUnit, other._itemUnit) &&
-                   EqualityComparer<Purchase?>.Default.Equals(_purchase, other._purchase) &&
-                   EqualityComparer<Store?>.Default.Equals(_store, other._store) &&
-                   ID.Equals(other.ID) &&
-                   PurchaseID.Equals(other.PurchaseID) &&
-                   ItemUnitID.Equals(other.ItemUnitID) &&
-                   Quantity == other.Quantity &&
-                   Price == other.Price &&
-                   Discount == other.Discount &&
-                   StoreID.Equals(other.StoreID) &&
-                   ExpireDate == other.ExpireDate &&
-                   EqualityComparer<ItemUnit?>.Default.Equals(ItemUnit, other.ItemUnit) &&
-                   ItemID.Equals(other.ItemID) &&
-                   EqualityComparer<Purchase?>.Default.Equals(Purchase, other.Purchase) &&
-                   EqualityComparer<Store?>.Default.Equals(Store, other.Store);
-        }
+        //public bool Equals(PurchaseLine? other)
+        //{
+        //    return other is not null &&
+        //           EqualityComparer<ItemUnit?>.Default.Equals(_itemUnit, other._itemUnit) &&
+        //           EqualityComparer<Purchase?>.Default.Equals(_purchase, other._purchase) &&
+        //           EqualityComparer<Store?>.Default.Equals(_store, other._store) &&
+        //           ID.Equals(other.ID) &&
+        //           PurchaseID.Equals(other.PurchaseID) &&
+        //           ItemUnitID.Equals(other.ItemUnitID) &&
+        //           Quantity == other.Quantity &&
+        //           Price == other.Price &&
+        //           Discount == other.Discount &&
+        //           StoreID.Equals(other.StoreID) &&
+        //           ExpireDate == other.ExpireDate &&
+        //           EqualityComparer<ItemUnit?>.Default.Equals(ItemUnit, other.ItemUnit) &&
+        //           ItemID.Equals(other.ItemID) &&
+        //           EqualityComparer<Purchase?>.Default.Equals(Purchase, other.Purchase) &&
+        //           EqualityComparer<Store?>.Default.Equals(Store, other.Store);
+        //}
 
-        public override int GetHashCode()
-        {
-            HashCode hash = new HashCode();
-            hash.Add(ID);
-            hash.Add(PurchaseID);
-            hash.Add(ItemUnitID);
-            hash.Add(Quantity);
-            hash.Add(Price);
-            hash.Add(Discount);
-            hash.Add(StoreID);
-            hash.Add(ExpireDate);
-            hash.Add(ItemUnit);
-            hash.Add(ItemID);
-            hash.Add(Purchase);
-            hash.Add(Store);
-            return hash.ToHashCode();
-        }
+        //public override int GetHashCode()
+        //{
+        //    HashCode hash = new HashCode();
+        //    hash.Add(ID);
+        //    hash.Add(PurchaseID);
+        //    hash.Add(ItemUnitID);
+        //    hash.Add(Quantity);
+        //    hash.Add(Price);
+        //    hash.Add(Discount);
+        //    hash.Add(StoreID);
+        //    hash.Add(ExpireDate);
+        //    hash.Add(ItemUnit);
+        //    hash.Add(ItemID);
+        //    hash.Add(Purchase);
+        //    hash.Add(Store);
+        //    return hash.ToHashCode();
+        //}
 
-        public static bool operator ==(PurchaseLine? left, PurchaseLine? right)
-        {
-            return EqualityComparer<PurchaseLine>.Default.Equals(left, right);
-        }
+        //public static bool operator ==(PurchaseLine? left, PurchaseLine? right)
+        //{
+        //    return EqualityComparer<PurchaseLine>.Default.Equals(left, right);
+        //}
 
-        public static bool operator !=(PurchaseLine? left, PurchaseLine? right)
-        {
-            return !(left == right);
-        }
+        //public static bool operator !=(PurchaseLine? left, PurchaseLine? right)
+        //{
+        //    return !(left == right);
+        //}
     }
 }

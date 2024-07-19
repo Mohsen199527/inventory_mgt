@@ -50,7 +50,7 @@ namespace inventory_mgt.Pages
             DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject12 = new DevExpress.Utils.SerializableAppearanceObject();
             Buttons_UI = new DevExpress.XtraBars.Docking2010.WindowsUIButtonPanel();
             layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
-            gcItems = new DevExpress.XtraGrid.GridControl();
+            gcPurhcaseLines = new DevExpress.XtraGrid.GridControl();
             gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             cID = new DevExpress.XtraGrid.Columns.GridColumn();
             cPurhcaseID = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -73,9 +73,11 @@ namespace inventory_mgt.Pages
             gridColumn2 = new DevExpress.XtraGrid.Columns.GridColumn();
             cPrice = new DevExpress.XtraGrid.Columns.GridColumn();
             cDiscount = new DevExpress.XtraGrid.Columns.GridColumn();
-            cStoreID = new DevExpress.XtraGrid.Columns.GridColumn();
+            cStore = new DevExpress.XtraGrid.Columns.GridColumn();
             reposlkpStore = new CustomRepoSearchLookupEdit();
-            repositoryItemSearchLookUpEdit2View = new DevExpress.XtraGrid.Views.Grid.GridView();
+            reposlkpGvStore = new DevExpress.XtraGrid.Views.Grid.GridView();
+            gvStoreID = new DevExpress.XtraGrid.Columns.GridColumn();
+            gvStoreName = new DevExpress.XtraGrid.Columns.GridColumn();
             cExpireDate = new DevExpress.XtraGrid.Columns.GridColumn();
             repositoryItemDateEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemDateEdit();
             cSellPrice = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -88,10 +90,10 @@ namespace inventory_mgt.Pages
             cDiscountValueView = new DevExpress.XtraGrid.Columns.GridColumn();
             cDiscountedPriceValueView = new DevExpress.XtraGrid.Columns.GridColumn();
             cPriceNameView = new DevExpress.XtraGrid.Columns.GridColumn();
-            memoEdit1 = new DevExpress.XtraEditors.MemoEdit();
-            textEdit1 = new DevExpress.XtraEditors.TextEdit();
-            toggleSwitch1 = new DevExpress.XtraEditors.ToggleSwitch();
-            dateEdit1 = new DevExpress.XtraEditors.DateEdit();
+            txtDetails = new DevExpress.XtraEditors.MemoEdit();
+            txtCode = new DevExpress.XtraEditors.TextEdit();
+            tglIsPaid = new DevExpress.XtraEditors.ToggleSwitch();
+            txtDate = new DevExpress.XtraEditors.DateEdit();
             searchLookUpEdit1 = new DevExpress.XtraEditors.SearchLookUpEdit();
             searchLookUpEdit1View = new DevExpress.XtraGrid.Views.Grid.GridView();
             Root = new DevExpress.XtraLayout.LayoutControlGroup();
@@ -105,24 +107,24 @@ namespace inventory_mgt.Pages
             emptySpaceItem2 = new DevExpress.XtraLayout.EmptySpaceItem();
             ((System.ComponentModel.ISupportInitialize)layoutControl1).BeginInit();
             layoutControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)gcItems).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gcPurhcaseLines).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)reposlkpItem).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemSearchLookUpEdit1View).BeginInit();
             ((System.ComponentModel.ISupportInitialize)reposlkpUnit).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)reposlkpStore).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)repositoryItemSearchLookUpEdit2View).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)reposlkpGvStore).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemDateEdit1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemDateEdit1.CalendarTimeProperties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemPopupContainerEdit1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemGridLookUpEdit1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repoGridViewPrices).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)memoEdit1.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)toggleSwitch1.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties.CalendarTimeProperties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtDetails.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtCode.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)tglIsPaid.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtDate.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtDate.Properties.CalendarTimeProperties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)searchLookUpEdit1.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)searchLookUpEdit1View).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Root).BeginInit();
@@ -152,11 +154,11 @@ namespace inventory_mgt.Pages
             // 
             // layoutControl1
             // 
-            layoutControl1.Controls.Add(gcItems);
-            layoutControl1.Controls.Add(memoEdit1);
-            layoutControl1.Controls.Add(textEdit1);
-            layoutControl1.Controls.Add(toggleSwitch1);
-            layoutControl1.Controls.Add(dateEdit1);
+            layoutControl1.Controls.Add(gcPurhcaseLines);
+            layoutControl1.Controls.Add(txtDetails);
+            layoutControl1.Controls.Add(txtCode);
+            layoutControl1.Controls.Add(tglIsPaid);
+            layoutControl1.Controls.Add(txtDate);
             layoutControl1.Controls.Add(searchLookUpEdit1);
             layoutControl1.Dock = DockStyle.Fill;
             layoutControl1.Location = new Point(0, 0);
@@ -167,23 +169,23 @@ namespace inventory_mgt.Pages
             layoutControl1.TabIndex = 16;
             layoutControl1.Text = "layoutControl1";
             // 
-            // gcItems
+            // gcPurhcaseLines
             // 
-            gcItems.EmbeddedNavigator.Margin = new Padding(2, 2, 2, 2);
-            gcItems.Location = new Point(12, 214);
-            gcItems.MainView = gridView1;
-            gcItems.Name = "gcItems";
-            gcItems.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { reposlkpItem, reposlkpStore, repositoryItemDateEdit1, reposlkpUnit, repositoryItemPopupContainerEdit1, repositoryItemGridLookUpEdit1 });
-            gcItems.RightToLeft = RightToLeft.Yes;
-            gcItems.Size = new Size(948, 431);
-            gcItems.TabIndex = 17;
-            gcItems.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView1 });
+            gcPurhcaseLines.EmbeddedNavigator.Margin = new Padding(2);
+            gcPurhcaseLines.Location = new Point(12, 214);
+            gcPurhcaseLines.MainView = gridView1;
+            gcPurhcaseLines.Name = "gcPurhcaseLines";
+            gcPurhcaseLines.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { reposlkpItem, reposlkpStore, repositoryItemDateEdit1, reposlkpUnit, repositoryItemPopupContainerEdit1, repositoryItemGridLookUpEdit1 });
+            gcPurhcaseLines.RightToLeft = RightToLeft.Yes;
+            gcPurhcaseLines.Size = new Size(948, 431);
+            gcPurhcaseLines.TabIndex = 17;
+            gcPurhcaseLines.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView1 });
             // 
             // gridView1
             // 
-            gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { cID, cPurhcaseID, cBarCode, cItemName, cItemUnit, cPrice, cDiscount, cStoreID, cExpireDate, cSellPrice, cQuantity, cTotalPurchase });
+            gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { cID, cPurhcaseID, cBarCode, cItemName, cItemUnit, cPrice, cDiscount, cStore, cExpireDate, cSellPrice, cQuantity, cTotalPurchase });
             gridView1.DetailHeight = 349;
-            gridView1.GridControl = gcItems;
+            gridView1.GridControl = gcPurhcaseLines;
             gridView1.Name = "gridView1";
             gridView1.NewItemRowText = "اضافة صنف للفاتورة";
             gridView1.OptionsBehavior.AllowAddRows = DevExpress.Utils.DefaultBoolean.True;
@@ -233,7 +235,7 @@ namespace inventory_mgt.Pages
             cItemName.Name = "cItemName";
             cItemName.Visible = true;
             cItemName.VisibleIndex = 1;
-            cItemName.Width = 403;
+            cItemName.Width = 267;
             // 
             // reposlkpItem
             // 
@@ -339,7 +341,7 @@ namespace inventory_mgt.Pages
             cItemUnit.Name = "cItemUnit";
             cItemUnit.Visible = true;
             cItemUnit.VisibleIndex = 2;
-            cItemUnit.Width = 148;
+            cItemUnit.Width = 97;
             // 
             // reposlkpUnit
             // 
@@ -397,16 +399,16 @@ namespace inventory_mgt.Pages
             cDiscount.VisibleIndex = 6;
             cDiscount.Width = 76;
             // 
-            // cStoreID
+            // cStore
             // 
-            cStoreID.Caption = "المخزن";
-            cStoreID.ColumnEdit = reposlkpStore;
-            cStoreID.FieldName = "Store.ID";
-            cStoreID.MinWidth = 19;
-            cStoreID.Name = "cStoreID";
-            cStoreID.Visible = true;
-            cStoreID.VisibleIndex = 8;
-            cStoreID.Width = 148;
+            cStore.Caption = "المخزن";
+            cStore.ColumnEdit = reposlkpStore;
+            cStore.FieldName = "Store";
+            cStore.MinWidth = 19;
+            cStore.Name = "cStore";
+            cStore.Visible = true;
+            cStore.VisibleIndex = 8;
+            cStore.Width = 97;
             // 
             // reposlkpStore
             // 
@@ -415,16 +417,31 @@ namespace inventory_mgt.Pages
             reposlkpStore.DisplayMember = "Name";
             reposlkpStore.Name = "reposlkpStore";
             reposlkpStore.NullText = "اختر مخزن";
-            reposlkpStore.PopupView = repositoryItemSearchLookUpEdit2View;
-            reposlkpStore.ValueMember = "ID";
+            reposlkpStore.PopupView = reposlkpGvStore;
+            reposlkpStore.ValueMember = "Store";
             // 
-            // repositoryItemSearchLookUpEdit2View
+            // reposlkpGvStore
             // 
-            repositoryItemSearchLookUpEdit2View.DetailHeight = 349;
-            repositoryItemSearchLookUpEdit2View.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
-            repositoryItemSearchLookUpEdit2View.Name = "repositoryItemSearchLookUpEdit2View";
-            repositoryItemSearchLookUpEdit2View.OptionsSelection.EnableAppearanceFocusedCell = false;
-            repositoryItemSearchLookUpEdit2View.OptionsView.ShowGroupPanel = false;
+            reposlkpGvStore.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { gvStoreID, gvStoreName });
+            reposlkpGvStore.DetailHeight = 349;
+            reposlkpGvStore.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
+            reposlkpGvStore.Name = "reposlkpGvStore";
+            reposlkpGvStore.OptionsSelection.EnableAppearanceFocusedCell = false;
+            reposlkpGvStore.OptionsView.ShowGroupPanel = false;
+            // 
+            // gvStoreID
+            // 
+            gvStoreID.Caption = "ID";
+            gvStoreID.FieldName = "ID";
+            gvStoreID.Name = "gvStoreID";
+            // 
+            // gvStoreName
+            // 
+            gvStoreName.Caption = "اسم المخزن";
+            gvStoreName.FieldName = "Name";
+            gvStoreName.Name = "gvStoreName";
+            gvStoreName.Visible = true;
+            gvStoreName.VisibleIndex = 0;
             // 
             // cExpireDate
             // 
@@ -435,7 +452,7 @@ namespace inventory_mgt.Pages
             cExpireDate.Name = "cExpireDate";
             cExpireDate.Visible = true;
             cExpireDate.VisibleIndex = 7;
-            cExpireDate.Width = 142;
+            cExpireDate.Width = 94;
             // 
             // repositoryItemDateEdit1
             // 
@@ -455,6 +472,7 @@ namespace inventory_mgt.Pages
             cSellPrice.Name = "cSellPrice";
             cSellPrice.Visible = true;
             cSellPrice.VisibleIndex = 5;
+            cSellPrice.Width = 49;
             // 
             // repositoryItemPopupContainerEdit1
             // 
@@ -482,6 +500,7 @@ namespace inventory_mgt.Pages
             cTotalPurchase.UnboundExpression = "[Price] * [Quantity]";
             cTotalPurchase.Visible = true;
             cTotalPurchase.VisibleIndex = 9;
+            cTotalPurchase.Width = 85;
             // 
             // repositoryItemGridLookUpEdit1
             // 
@@ -538,46 +557,46 @@ namespace inventory_mgt.Pages
             cPriceNameView.Visible = true;
             cPriceNameView.VisibleIndex = 0;
             // 
-            // memoEdit1
+            // txtDetails
             // 
-            memoEdit1.Location = new Point(12, 121);
-            memoEdit1.Name = "memoEdit1";
-            memoEdit1.Size = new Size(855, 89);
-            memoEdit1.StyleController = layoutControl1;
-            memoEdit1.TabIndex = 5;
+            txtDetails.Location = new Point(12, 121);
+            txtDetails.Name = "txtDetails";
+            txtDetails.Size = new Size(855, 89);
+            txtDetails.StyleController = layoutControl1;
+            txtDetails.TabIndex = 5;
             // 
-            // textEdit1
+            // txtCode
             // 
-            textEdit1.Location = new Point(196, 12);
-            textEdit1.Name = "textEdit1";
-            textEdit1.Size = new Size(234, 50);
-            textEdit1.StyleController = layoutControl1;
-            textEdit1.TabIndex = 2;
+            txtCode.Location = new Point(196, 12);
+            txtCode.Name = "txtCode";
+            txtCode.Size = new Size(234, 50);
+            txtCode.StyleController = layoutControl1;
+            txtCode.TabIndex = 2;
             // 
-            // toggleSwitch1
+            // tglIsPaid
             // 
-            toggleSwitch1.Location = new Point(12, 12);
-            toggleSwitch1.Name = "toggleSwitch1";
-            toggleSwitch1.Properties.Appearance.ForeColor = Color.White;
-            toggleSwitch1.Properties.Appearance.Options.UseForeColor = true;
-            toggleSwitch1.Properties.OffText = "نقدي";
-            toggleSwitch1.Properties.OnText = "أجل";
-            toggleSwitch1.Size = new Size(152, 52);
-            toggleSwitch1.StyleController = layoutControl1;
-            toggleSwitch1.TabIndex = 3;
+            tglIsPaid.Location = new Point(12, 12);
+            tglIsPaid.Name = "tglIsPaid";
+            tglIsPaid.Properties.Appearance.ForeColor = Color.White;
+            tglIsPaid.Properties.Appearance.Options.UseForeColor = true;
+            tglIsPaid.Properties.OffText = "نقدي";
+            tglIsPaid.Properties.OnText = "أجل";
+            tglIsPaid.Size = new Size(152, 52);
+            tglIsPaid.StyleController = layoutControl1;
+            tglIsPaid.TabIndex = 3;
             // 
-            // dateEdit1
+            // txtDate
             // 
-            dateEdit1.EditValue = new DateTime(2024, 7, 1, 0, 0, 0, 0);
-            dateEdit1.Location = new Point(527, 12);
-            dateEdit1.Name = "dateEdit1";
-            dateEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            dateEdit1.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            dateEdit1.Properties.CalendarView = DevExpress.XtraEditors.Repository.CalendarView.Fluent;
-            dateEdit1.Properties.VistaDisplayMode = DevExpress.Utils.DefaultBoolean.False;
-            dateEdit1.Size = new Size(340, 50);
-            dateEdit1.StyleController = layoutControl1;
-            dateEdit1.TabIndex = 0;
+            txtDate.EditValue = new DateTime(2024, 7, 1, 0, 0, 0, 0);
+            txtDate.Location = new Point(527, 12);
+            txtDate.Name = "txtDate";
+            txtDate.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            txtDate.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            txtDate.Properties.CalendarView = DevExpress.XtraEditors.Repository.CalendarView.Fluent;
+            txtDate.Properties.VistaDisplayMode = DevExpress.Utils.DefaultBoolean.False;
+            txtDate.Size = new Size(340, 50);
+            txtDate.StyleController = layoutControl1;
+            txtDate.TabIndex = 0;
             // 
             // searchLookUpEdit1
             // 
@@ -623,7 +642,7 @@ namespace inventory_mgt.Pages
             // 
             layoutControlItem2.AppearanceItemCaption.ForeColor = Color.White;
             layoutControlItem2.AppearanceItemCaption.Options.UseForeColor = true;
-            layoutControlItem2.Control = dateEdit1;
+            layoutControlItem2.Control = txtDate;
             layoutControlItem2.Location = new Point(515, 0);
             layoutControlItem2.Name = "layoutControlItem2";
             layoutControlItem2.Size = new Size(437, 55);
@@ -634,7 +653,7 @@ namespace inventory_mgt.Pages
             // 
             layoutControlItem4.AppearanceItemCaption.ForeColor = Color.White;
             layoutControlItem4.AppearanceItemCaption.Options.UseForeColor = true;
-            layoutControlItem4.Control = textEdit1;
+            layoutControlItem4.Control = txtCode;
             layoutControlItem4.Location = new Point(184, 0);
             layoutControlItem4.Name = "layoutControlItem4";
             layoutControlItem4.Size = new Size(331, 55);
@@ -654,7 +673,7 @@ namespace inventory_mgt.Pages
             // 
             // layoutControlItem3
             // 
-            layoutControlItem3.Control = toggleSwitch1;
+            layoutControlItem3.Control = tglIsPaid;
             layoutControlItem3.Location = new Point(0, 0);
             layoutControlItem3.MaxSize = new Size(156, 55);
             layoutControlItem3.MinSize = new Size(156, 55);
@@ -668,7 +687,7 @@ namespace inventory_mgt.Pages
             // 
             layoutControlItem5.AppearanceItemCaption.ForeColor = Color.White;
             layoutControlItem5.AppearanceItemCaption.Options.UseForeColor = true;
-            layoutControlItem5.Control = memoEdit1;
+            layoutControlItem5.Control = txtDetails;
             layoutControlItem5.Location = new Point(0, 109);
             layoutControlItem5.Name = "layoutControlItem5";
             layoutControlItem5.Size = new Size(952, 93);
@@ -677,7 +696,7 @@ namespace inventory_mgt.Pages
             // 
             // layoutControlItem6
             // 
-            layoutControlItem6.Control = gcItems;
+            layoutControlItem6.Control = gcPurhcaseLines;
             layoutControlItem6.Location = new Point(0, 202);
             layoutControlItem6.Name = "layoutControlItem6";
             layoutControlItem6.Size = new Size(952, 435);
@@ -703,24 +722,24 @@ namespace inventory_mgt.Pages
             Size = new Size(972, 725);
             ((System.ComponentModel.ISupportInitialize)layoutControl1).EndInit();
             layoutControl1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)gcItems).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gcPurhcaseLines).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridView1).EndInit();
             ((System.ComponentModel.ISupportInitialize)reposlkpItem).EndInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemSearchLookUpEdit1View).EndInit();
             ((System.ComponentModel.ISupportInitialize)reposlkpUnit).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridView2).EndInit();
             ((System.ComponentModel.ISupportInitialize)reposlkpStore).EndInit();
-            ((System.ComponentModel.ISupportInitialize)repositoryItemSearchLookUpEdit2View).EndInit();
+            ((System.ComponentModel.ISupportInitialize)reposlkpGvStore).EndInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemDateEdit1.CalendarTimeProperties).EndInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemDateEdit1).EndInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemPopupContainerEdit1).EndInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemGridLookUpEdit1).EndInit();
             ((System.ComponentModel.ISupportInitialize)repoGridViewPrices).EndInit();
-            ((System.ComponentModel.ISupportInitialize)memoEdit1.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)toggleSwitch1.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties.CalendarTimeProperties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dateEdit1.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtDetails.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtCode.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)tglIsPaid.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtDate.Properties.CalendarTimeProperties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtDate.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)searchLookUpEdit1.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)searchLookUpEdit1View).EndInit();
             ((System.ComponentModel.ISupportInitialize)Root).EndInit();
@@ -739,9 +758,9 @@ namespace inventory_mgt.Pages
         private DevExpress.XtraBars.Docking2010.WindowsUIButtonPanel Buttons_UI;
         private DevExpress.XtraLayout.LayoutControl layoutControl1;
         private DevExpress.XtraLayout.LayoutControlGroup Root;
-        private DevExpress.XtraEditors.TextEdit textEdit1;
-        private DevExpress.XtraEditors.ToggleSwitch toggleSwitch1;
-        private DevExpress.XtraEditors.DateEdit dateEdit1;
+        private DevExpress.XtraEditors.TextEdit txtCode;
+        private DevExpress.XtraEditors.ToggleSwitch tglIsPaid;
+        private DevExpress.XtraEditors.DateEdit txtDate;
         private DevExpress.XtraEditors.SearchLookUpEdit searchLookUpEdit1;
         private DevExpress.XtraGrid.Views.Grid.GridView searchLookUpEdit1View;
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem1;
@@ -750,9 +769,9 @@ namespace inventory_mgt.Pages
         private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItem3;
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem3;
         private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItem2;
-        private DevExpress.XtraEditors.MemoEdit memoEdit1;
+        private DevExpress.XtraEditors.MemoEdit txtDetails;
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem5;
-        private DevExpress.XtraGrid.GridControl gcItems;
+        private DevExpress.XtraGrid.GridControl gcPurhcaseLines;
         private DevExpress.XtraGrid.Views.Grid.GridView gridView1;
         private DevExpress.XtraGrid.Columns.GridColumn cID;
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem6;
@@ -760,14 +779,14 @@ namespace inventory_mgt.Pages
         private DevExpress.XtraGrid.Columns.GridColumn cItemName;
         private DevExpress.XtraGrid.Columns.GridColumn cItemUnit;
         private DevExpress.XtraGrid.Columns.GridColumn cPrice;
-        private DevExpress.XtraGrid.Columns.GridColumn cStoreID;
+        private DevExpress.XtraGrid.Columns.GridColumn cStore;
         private DevExpress.XtraGrid.Columns.GridColumn cExpireDate;
         private DevExpress.XtraGrid.Columns.GridColumn cBarCode;
         private DevExpress.XtraGrid.Columns.GridColumn cDiscount;
         private CustomRepoSearchLookupEdit reposlkpItem;
         private DevExpress.XtraGrid.Views.Grid.GridView repositoryItemSearchLookUpEdit1View;
         private CustomRepoSearchLookupEdit reposlkpStore;
-        private DevExpress.XtraGrid.Views.Grid.GridView repositoryItemSearchLookUpEdit2View;
+        private DevExpress.XtraGrid.Views.Grid.GridView reposlkpGvStore;
         private DevExpress.XtraEditors.Repository.RepositoryItemDateEdit repositoryItemDateEdit1;
         private DevExpress.XtraGrid.Columns.GridColumn cgItemID;
         private DevExpress.XtraGrid.Columns.GridColumn cgItemName;
@@ -791,5 +810,7 @@ namespace inventory_mgt.Pages
         private DevExpress.XtraGrid.Columns.GridColumn cDiscountValueView;
         private DevExpress.XtraGrid.Columns.GridColumn cDiscountedPriceValueView;
         private DevExpress.XtraGrid.Columns.GridColumn cPriceNameView;
+        private DevExpress.XtraGrid.Columns.GridColumn gvStoreID;
+        private DevExpress.XtraGrid.Columns.GridColumn gvStoreName;
     }
 }

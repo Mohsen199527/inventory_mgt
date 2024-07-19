@@ -5,6 +5,7 @@ namespace inventory_mgt.Pages
 {
     public partial class Purchases_pg : BasedPage
     {
+        private ViewModels.PurchasesViewModel viewModel = new ViewModels.PurchasesViewModel();
         public Purchases_pg()
         {
             InitializeComponent();
@@ -15,7 +16,7 @@ namespace inventory_mgt.Pages
 
         private void InitBinding()
         {
-            
+            gcPurchases.DataBindings.Add(nameof(gcPurchases.DataSource), viewModel, nameof(viewModel.Purchases), true, DataSourceUpdateMode.OnPropertyChanged);
         }
 
         private void InitTileBars()
@@ -74,7 +75,7 @@ namespace inventory_mgt.Pages
         private void Back()
         {
             PurchaseNavigation.SelectedPage = PurchasePg;
-            //viewModel.Load();
+            viewModel.Load();
             gcPurchases.Refresh();
         }
 

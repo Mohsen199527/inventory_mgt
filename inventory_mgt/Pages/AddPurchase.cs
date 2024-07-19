@@ -1,31 +1,11 @@
-﻿using DevExpress.Mvvm.Native;
-using DevExpress.Utils.DirectXPaint;
+﻿using DevExpress.XtraBars.Docking2010;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraGrid;
-using DevExpress.XtraScheduler.Outlook.Interop;
-using inventory.services;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Reflection.Emit;
-using System.Diagnostics;
-using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Columns;
+using DevExpress.XtraGrid.Views.Grid;
 using inventory.core.Models;
-using Microsoft.Toolkit.Uwp.Notifications;
 using inventory_mgt.ViewModels;
-using DevExpress.XtraRichEdit.Model;
-using DevExpress.PivotGrid.QueryMode;
-using DevExpress.Diagram.Core.Native.Generation;
-using DevExpress.CodeParser;
 using System.Linq.Expressions;
 
 namespace inventory_mgt.Pages
@@ -33,24 +13,64 @@ namespace inventory_mgt.Pages
     public partial class AddPurchase : DevExpress.XtraEditors.XtraUserControl
     {
         private AddPurchaseViewModel ViewModel = new AddPurchaseViewModel();
+
+        public Action? Back_Action { get; }
+
         public AddPurchase(Action? Back_Action)
         {
             InitializeComponent();
-            gcItems.DataSource =new BindingList<inventory.core.Models.PurchaseLine>( new List<inventory.core.Models.PurchaseLine>());
-            reposlkpItem.DataBindings?.Add(nameof(reposlkpItem.DataSource), ViewModel, nameof(ViewModel.Items), true, DataSourceUpdateMode.OnPropertyChanged);
-            reposlkpStore.DataBindings?.Add(nameof(reposlkpStore.DataSource), ViewModel, nameof(ViewModel.Stores), true, DataSourceUpdateMode.OnPropertyChanged);
-            reposlkpUnit.DataBindings?.Add(nameof(reposlkpUnit.DataSource), ViewModel, nameof(ViewModel.Units), true, DataSourceUpdateMode.OnPropertyChanged);
+            InitEvent();
+            InitBinding();
+            gridView1.OptionsView.ShowIndicator = true;
+            this.Back_Action = Back_Action;
+        }
+
+        private void InitEvent()
+        {
             gridView1.CellValueChanged += GridView1_CellValueChanged;
             gridView1.CustomRowCellEdit += GridView1_CustomRowCellEdit;
             gridView1.CustomUnboundColumnData += GridView1_CustomUnboundColumnData;
-            gridView1.OptionsView.ShowIndicator = true;
             gridView1.CustomDrawRowIndicator += GridView1_CustomDrawRowIndicator;
-            
-            //gridView1.CustomRowCellEditForEditing += GridView1_CustomRowCellEditForEditing;
-            //gridView1.Columns["Price"].Summary.Add(new GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "Price", "sum = {0}"));
+            Buttons_UI.ButtonClick += Buttons_UI_Click;
         }
 
+        private void Buttons_UI_Click(object sender, ButtonEventArgs e)
+        {
+                try
+                {
+                    switch ((Int16)e.Button.Properties.Tag)
+                    {
+                        case (Int16)ButtonUI.Add:
+                            ViewModel.Save();
+                            Back_Action?.Invoke();
+                            Shared.ShowMessage("تم اضافة صنف");
+                            this.Dispose();
+                            break;
+                        case (Int16)ButtonUI.Cancel:
+                            Back_Action?.Invoke();
+                            this.Dispose();
+                            break;
+                        default:
+                            break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Shared.ShowMessage(ex.Message);
+                }
+        }
 
+        private void InitBinding()
+        {
+            txtDate.DataBindings?.Add(nameof(txtDate.EditValue), ViewModel, nameof(ViewModel.PurchaseInvoice), true, DataSourceUpdateMode.OnPropertyChanged);
+            txtCode.DataBindings?.Add(nameof(txtCode.EditValue), ViewModel, nameof(ViewModel.PurchaseCode), true, DataSourceUpdateMode.OnPropertyChanged);
+            tglIsPaid.DataBindings?.Add(nameof(tglIsPaid.EditValue), ViewModel, nameof(ViewModel.PostPaid), true, DataSourceUpdateMode.OnPropertyChanged);
+            txtDetails.DataBindings?.Add(nameof(txtDetails.EditValue), ViewModel, nameof(ViewModel.Details), true, DataSourceUpdateMode.OnPropertyChanged);
+            gcPurhcaseLines.DataBindings?.Add(nameof(gcPurhcaseLines.DataSource), ViewModel, nameof(ViewModel.PurchaseLines), true, DataSourceUpdateMode.OnPropertyChanged);
+            reposlkpItem.DataBindings?.Add(nameof(reposlkpItem.DataSource), ViewModel, nameof(ViewModel.Items), true, DataSourceUpdateMode.OnPropertyChanged);
+            reposlkpStore.DataBindings?.Add(nameof(reposlkpStore.DataSource), ViewModel, nameof(ViewModel.Stores), true, DataSourceUpdateMode.OnPropertyChanged);
+            reposlkpUnit.DataBindings?.Add(nameof(reposlkpUnit.DataSource), ViewModel, nameof(ViewModel.Units), true, DataSourceUpdateMode.OnPropertyChanged);
+        }
 
         private void GridView1_CustomDrawRowIndicator(object sender, RowIndicatorCustomDrawEventArgs e)
         {
@@ -62,49 +82,31 @@ namespace inventory_mgt.Pages
         {
             if (e.Column.Name == cBarCode.Name && gridView1.FocusedRowHandle < 0 && e.IsSetData)
             {
-                var x = ((BindingList<inventory.core.Models.Item>)reposlkpItem.DataSource).FirstOrDefault(n => n.Units!.Any(m => m.BarCode?.ToString() == e.Value.ToString()));
-                if (x != null)
-                {
-                    var _r = (inventory.core.Models.PurchaseLine)gridView1.GetRow(gridView1.FocusedRowHandle);
-                    _r.Item = x;
-                    _r.ItemUnit = x?.Units?.FirstOrDefault(n=>n.BarCode == e.Value.ToString()) ?? new();
-                    gridView1.RefreshData();
-                }
+                ViewModel.GetItem((PurchaseLine)e.Row, (string)e.Value);
             }
         }
 
         private void GridView1_CustomRowCellEdit(object sender, DevExpress.XtraGrid.Views.Grid.CustomRowCellEditEventArgs e)
         {
-            if (e.Column.Name == cItemUnit.Name && ((inventory.core.Models.PurchaseLine)gridView1.GetRow(e.RowHandle)) is not null)
+            if (e.Column.Name == cItemUnit.Name && ((PurchaseLine)gridView1.GetRow(e.RowHandle)) is not null)
             {
-                //var _rp = new DevExpress.XtraEditors.Repository.RepositoryItemSearchLookUpEdit();
-                //_rp.DataSource = ViewModel.GetItemUnits((inventory.core.Models.PurchaseLine)gridView1.GetRow(e.RowHandle)); //new BindingList<inventory.core.Models.ItemUnit>(((inventory.core.Models.PurchaseLine)gridView1.GetRow(e.RowHandle)).Item?.Units?.ToList() ?? new List<inventory.core.Models.ItemUnit>());
-                //_rp.PopupView = gridView2;
-                //_rp.AutoHeight = false;
-
-                //_rp.NullText = "";
-                //_rp.DisplayMember = "UnitName";
-                //_rp.ValueMember = "ItemUnit";
-
-                //e.RepositoryItem = _rp;
-                //var _r = (inventory.core.Models.PurchaseLine)gridView1.GetRow(gridView1.FocusedRowHandle);
-                //if (e.CellValue is not null)
-                //{
-                //    _r.ItemUnit = (inventory.core.Models.ItemUnit)e.CellValue;
-                //}
                 e.RepositoryItem = InvoiceRepositoryBuilder<RepositoryItemSearchLookUpEdit>.Init()?.
-                    Set(n => n.NullText, "فارغ")?.
+                    Set(n => n.NullText, "اختر وحدة")?.
                     Set(n=> n.DisplayMember, "UnitName")?.
                     Set(n=> n.ValueMember , "ItemUnit")?.
-                    Set(n=> n.DataSource , ViewModel.GetItemUnits((inventory.core.Models.PurchaseLine)gridView1.GetRow(e.RowHandle)))?.
+                    Set(n=> n.DataSource , ViewModel.GetItemUnits((PurchaseLine)gridView1.GetRow(e.RowHandle)))?.
                     Set(n=> n.PopupView,gridView2)?.
                     Get();
-                //_rp.EditValueChanged += (s, ec) =>
-                //{
-                //    var _x = (inventory.core.Models.PurchaseLine)gridView1.GetRow(gridView1.FocusedRowHandle);
-                //    _x.ItemUnit = _x.Item?.Units?.FirstOrDefault(n => n.ID.ToString() == ((DevExpress.XtraEditors.Controls.ChangingEventArgs)ec).OldValue.ToString());
-                //    gridView1.RefreshData();
-                //};
+            }
+            else if(e.Column.Name == cStore.Name)
+            {
+                e.RepositoryItem = InvoiceRepositoryBuilder<RepositoryItemSearchLookUpEdit>.Init()?.
+                    Set(n => n.NullText, "اختر مخزن")?.
+                    Set(n => n.DisplayMember, "Name")?.
+                    Set(n => n.ValueMember, "Store")?.
+                    Set(n => n.DataSource, ViewModel.Stores ?? new())?.
+                    Set(n => n.PopupView, reposlkpGvStore)?.
+                    Get();
             }
             else if (e.Column.Name == cSellPrice.Name)
             {
@@ -170,33 +172,23 @@ namespace inventory_mgt.Pages
 
                 var gc = new GridControl();
                 _pcc.Controls.Add(gc);
-
-                //var purchaseLine = gridView1.GetRow(e.RowHandle) as inventory.core.Models.PurchaseLine;
-                //if (purchaseLine?.Item != null)
-                //{
-                //    var prices = purchaseLine.Item?.Units?.SelectMany(unit => unit?.Prices!)?.ToList();
-                //    gc.DataSource = new BindingList<inventory.core.Models.Price>(prices);
-                //}
-
-                //gc.DataSource = new BindingList<inventory.core.Models.Price>
-                //    (((inventory.core.Models.PurchaseLine)gridView1.GetRow(e.RowHandle))?
-                //    .Item?.Units?.SelectMany(n=> n.Prices).
-                //    ToList() ?? new List<Price>());
-
-                gc.DataSource = ViewModel.GetPrices((inventory.core.Models.PurchaseLine)gridView1.GetRow(e.RowHandle));
-
+                gc.DataSource = ViewModel.GetPrices((PurchaseLine)gridView1.GetRow(e.RowHandle));
+                
                 gc.MainView = repoGvP;
                 gc.Dock = DockStyle.Fill;
                 _pcc.Dock = DockStyle.Fill;
                 _pcc.Width = 400;
 
                 var _repo = new RepositoryItemPopupContainerEdit();
-
                 _repo.PopupControl = _pcc;
                 _repo.PopupWidthMode = PopupWidthMode.ContentWidth;
                 _repo.PopupSizeable = true;
                 _repo.PopupFormSize = new System.Drawing.Size(700, 300);
                 e.RepositoryItem = _repo;
+                //e.RepositoryItem = InvoiceRepositoryBuilder<GridView>.
+                //    Init()?.
+                //    Set(n=> n.DataSource , ViewModel.GetPrices((inventory.core.Models.PurchaseLine)gridView1.GetRow(e.RowHandle))).
+                //    Set(n=> )
             }
             }
 
@@ -204,15 +196,16 @@ namespace inventory_mgt.Pages
         {
             if (e.Column.Name == cItemName.Name) //&& e.RowHandle < 0 )
             {
-                Debug.WriteLine(e.Value);
-                var _r = (inventory.core.Models.PurchaseLine)gridView1.GetRow(gridView1.FocusedRowHandle);
-
-                _r.ItemUnit = ((inventory.core.Models.Item)e.Value)?.Units?.FirstOrDefault() ?? new inventory.core.Models.ItemUnit();
-                gridView1.RefreshData();
-                
+                ViewModel.SetDefualtItemUnit((PurchaseLine)gridView1.GetRow(gridView1.FocusedRowHandle));
+                gridView1.RefreshData();             
             }
         }
 
+        private enum ButtonUI
+        {
+            Add = 1,
+            Cancel = 2,
+        }
     }
 
  
@@ -223,11 +216,8 @@ namespace inventory_mgt.Pages
         private static InvoiceRepositoryBuilder<T>? _instanceBuilder;
         public static InvoiceRepositoryBuilder<T>? Init()
         {
-            if (_instanceBuilder == null) 
-            {
-                _instance = new T();
-                _instanceBuilder = new InvoiceRepositoryBuilder<T>(); 
-            }
+            _instance = new T();
+            _instanceBuilder = new InvoiceRepositoryBuilder<T>(); 
             return _instanceBuilder;
         }
         public T? Get()
@@ -245,12 +235,9 @@ namespace inventory_mgt.Pages
         {
             if (tExpr.Body is MemberExpression memberExpression && memberExpression.Member is System.Reflection.PropertyInfo propertyInfo)
             {
-                var propName = propertyInfo.Name;
+                var propName = propertyInfo?.Name;
                 Console.WriteLine($"Property Name: {propName}");
-
-                // Create an instance of T and set the property value
-                //var instance = new T();
-                propertyInfo.SetValue(t.Get(), value);
+                propertyInfo?.SetValue(t.Get(), value);
             }
             else
             {
@@ -258,6 +245,20 @@ namespace inventory_mgt.Pages
             }
             return t;
         }
+
+        public static InvoiceRepositoryBuilder<T>? Func<T, TMethod>(this InvoiceRepositoryBuilder<T> t, Expression<Func<T, TMethod>> tExpr, object value ) where T : class, new() where TMethod : class
+        {
+            if (tExpr.Body is MemberExpression memberExpression && memberExpression.Member is System.Reflection.MethodInfo MethodInfo)
+            {
+                MethodInfo.Invoke(t.Get() , new object[] { value });
+            }
+            else
+            {
+                throw new ArgumentException("Expression must be a Method expression");
+            }
+            return t;
+        }
+
     }
 
 }

@@ -214,6 +214,8 @@ namespace inventory.services.Migrations
 
                     b.HasIndex("ItemUnitID");
 
+                    b.HasIndex("PriceNameID");
+
                     b.ToTable("Prices");
                 });
 
@@ -229,6 +231,78 @@ namespace inventory.services.Migrations
                     b.HasKey("ID");
 
                     b.ToTable("PriceNames");
+                });
+
+            modelBuilder.Entity("inventory.core.Models.Purchase", b =>
+                {
+                    b.Property<Guid>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Details")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("InvoiceDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("PostPaid")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("SupplierID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Purchases");
+                });
+
+            modelBuilder.Entity("inventory.core.Models.PurchaseLine", b =>
+                {
+                    b.Property<Guid>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Discount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("ExpireDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("ItemID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ItemUnitID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("PurchaseID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("StoreID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("ItemID");
+
+                    b.HasIndex("ItemUnitID");
+
+                    b.HasIndex("PurchaseID");
+
+                    b.HasIndex("StoreID");
+
+                    b.ToTable("PurchaseLines");
                 });
 
             modelBuilder.Entity("inventory.core.Models.Store", b =>
@@ -366,9 +440,9 @@ namespace inventory.services.Migrations
                         .IsRequired();
 
                     b.HasOne("inventory.core.Models.Unit", "Unit")
-                        .WithMany()
+                        .WithMany("ItemUnits")
                         .HasForeignKey("UnitID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Item");
@@ -384,7 +458,50 @@ namespace inventory.services.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("inventory.core.Models.PriceName", "PriceName")
+                        .WithMany()
+                        .HasForeignKey("PriceNameID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("ItemUnit");
+
+                    b.Navigation("PriceName");
+                });
+
+            modelBuilder.Entity("inventory.core.Models.PurchaseLine", b =>
+                {
+                    b.HasOne("inventory.core.Models.Item", "Item")
+                        .WithMany()
+                        .HasForeignKey("ItemID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("inventory.core.Models.ItemUnit", "ItemUnit")
+                        .WithMany()
+                        .HasForeignKey("ItemUnitID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("inventory.core.Models.Purchase", "Purchase")
+                        .WithMany("PurchaseLines")
+                        .HasForeignKey("PurchaseID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("inventory.core.Models.Store", "Store")
+                        .WithMany()
+                        .HasForeignKey("StoreID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Item");
+
+                    b.Navigation("ItemUnit");
+
+                    b.Navigation("Purchase");
+
+                    b.Navigation("Store");
                 });
 
             modelBuilder.Entity("inventory.core.Models.Category", b =>
@@ -400,6 +517,16 @@ namespace inventory.services.Migrations
             modelBuilder.Entity("inventory.core.Models.ItemUnit", b =>
                 {
                     b.Navigation("Prices");
+                });
+
+            modelBuilder.Entity("inventory.core.Models.Purchase", b =>
+                {
+                    b.Navigation("PurchaseLines");
+                });
+
+            modelBuilder.Entity("inventory.core.Models.Unit", b =>
+                {
+                    b.Navigation("ItemUnits");
                 });
 #pragma warning restore 612, 618
         }

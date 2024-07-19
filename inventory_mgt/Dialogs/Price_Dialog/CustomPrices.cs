@@ -76,6 +76,7 @@ namespace inventory_mgt.Dialogs.Price_Dialog
                 e.ExceptionMode = DevExpress.XtraEditors.Controls.ExceptionMode.NoAction;
             };
             gridView1.KeyDown += (object? sender, KeyEventArgs e) =>
+            
             {
                 if (e.KeyData == Keys.Escape && gridView1.ValidateEditor())
                     e.SuppressKeyPress = true;

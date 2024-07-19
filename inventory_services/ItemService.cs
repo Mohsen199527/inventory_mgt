@@ -95,7 +95,7 @@ namespace inventory.services
                 {
                     if (_db.Items.Any(n => n.ID == item.ID))
                     {
-                        Item _itm = _db.Items.Include(n=> n.Units)!.ThenInclude(n=> n.Prices).FirstOrDefault(n => n.ID == item.ID)!;
+                        Item _itm = _db.Items.Include(n => n.Units)!.ThenInclude(n => n.Prices).FirstOrDefault(n => n.ID == item.ID)!;
                         _itm.Units = item.Units;
                         _itm.SKU = item.SKU;
                         _itm.Status = item.Status;
@@ -107,8 +107,8 @@ namespace inventory.services
                         _itm.SizeID = item.SizeID;
                         _itm.OriginID = item.OriginID;
                         _itm.DefaultStore = item.DefaultStore;
+                        _db.SaveChanges();
                     }
-                    _db.SaveChanges();
                     return true;
                 }
             }
