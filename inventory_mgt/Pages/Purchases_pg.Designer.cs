@@ -35,8 +35,6 @@
             Buttons_UI = new DevExpress.XtraBars.Docking2010.WindowsUIButtonPanel();
             PurchaseNavigation = new DevExpress.XtraBars.Navigation.NavigationFrame();
             PurchasePg = new DevExpress.XtraBars.Navigation.NavigationPage();
-            AddPurchasePg = new DevExpress.XtraBars.Navigation.NavigationPage();
-            PreviewPurchasePg = new DevExpress.XtraBars.Navigation.NavigationPage();
             gcPurchases = new DevExpress.XtraGrid.GridControl();
             gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             cID = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -46,6 +44,8 @@
             cPostPaid = new DevExpress.XtraGrid.Columns.GridColumn();
             cDetails = new DevExpress.XtraGrid.Columns.GridColumn();
             cTotal = new DevExpress.XtraGrid.Columns.GridColumn();
+            AddPurchasePg = new DevExpress.XtraBars.Navigation.NavigationPage();
+            PreviewPurchasePg = new DevExpress.XtraBars.Navigation.NavigationPage();
             ((System.ComponentModel.ISupportInitialize)searchControl1.Properties).BeginInit();
             Buttons_UI.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)PurchaseNavigation).BeginInit();
@@ -58,11 +58,13 @@
             // searchControl1
             // 
             searchControl1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            searchControl1.Location = new Point(419, 13);
+            searchControl1.Client = gcPurchases;
+            searchControl1.Location = new Point(419, 12);
             searchControl1.MaximumSize = new Size(649, 49);
             searchControl1.MinimumSize = new Size(184, 49);
             searchControl1.Name = "searchControl1";
             searchControl1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
+            searchControl1.Properties.Client = gcPurchases;
             searchControl1.Properties.FindDelay = 2000;
             searchControl1.Properties.PopupSizeable = true;
             searchControl1.Properties.ShowClearButton = false;
@@ -107,18 +109,6 @@
             PurchasePg.Name = "PurchasePg";
             PurchasePg.Size = new Size(680, 401);
             // 
-            // AddPurchasePg
-            // 
-            AddPurchasePg.Caption = "AddPurchasePg";
-            AddPurchasePg.Name = "AddPurchasePg";
-            AddPurchasePg.Size = new Size(680, 401);
-            // 
-            // PreviewPurchasePg
-            // 
-            PreviewPurchasePg.Caption = "PreviewPurchasePg";
-            PreviewPurchasePg.Name = "PreviewPurchasePg";
-            PreviewPurchasePg.Size = new Size(680, 401);
-            // 
             // gcPurchases
             // 
             gcPurchases.Dock = DockStyle.Fill;
@@ -156,6 +146,7 @@
             // 
             cCode.Caption = "رمز الفاتورة";
             cCode.FieldName = "Code";
+            cCode.MinWidth = 19;
             cCode.Name = "cCode";
             cCode.Visible = true;
             cCode.VisibleIndex = 0;
@@ -164,6 +155,7 @@
             // 
             cInvoiceDate.Caption = "تاريخ الفاتورة";
             cInvoiceDate.FieldName = "InvoiceDate";
+            cInvoiceDate.MinWidth = 19;
             cInvoiceDate.Name = "cInvoiceDate";
             cInvoiceDate.Visible = true;
             cInvoiceDate.VisibleIndex = 1;
@@ -172,6 +164,7 @@
             // 
             cSupplier.Caption = "المورد";
             cSupplier.FieldName = "SupplierID";
+            cSupplier.MinWidth = 19;
             cSupplier.Name = "cSupplier";
             cSupplier.Visible = true;
             cSupplier.VisibleIndex = 2;
@@ -180,6 +173,7 @@
             // 
             cPostPaid.Caption = "آجل";
             cPostPaid.FieldName = "PostPaid";
+            cPostPaid.MinWidth = 19;
             cPostPaid.Name = "cPostPaid";
             cPostPaid.Visible = true;
             cPostPaid.VisibleIndex = 3;
@@ -188,6 +182,7 @@
             // 
             cDetails.Caption = "البيان";
             cDetails.FieldName = "Details";
+            cDetails.MinWidth = 19;
             cDetails.Name = "cDetails";
             cDetails.Visible = true;
             cDetails.VisibleIndex = 4;
@@ -196,9 +191,22 @@
             // 
             cTotal.Caption = "الاجمالي";
             cTotal.FieldName = "Total";
+            cTotal.MinWidth = 19;
             cTotal.Name = "cTotal";
             cTotal.Visible = true;
             cTotal.VisibleIndex = 5;
+            // 
+            // AddPurchasePg
+            // 
+            AddPurchasePg.Caption = "AddPurchasePg";
+            AddPurchasePg.Name = "AddPurchasePg";
+            AddPurchasePg.Size = new Size(680, 401);
+            // 
+            // PreviewPurchasePg
+            // 
+            PreviewPurchasePg.Caption = "PreviewPurchasePg";
+            PreviewPurchasePg.Name = "PreviewPurchasePg";
+            PreviewPurchasePg.Size = new Size(680, 401);
             // 
             // Purchases_pg
             // 

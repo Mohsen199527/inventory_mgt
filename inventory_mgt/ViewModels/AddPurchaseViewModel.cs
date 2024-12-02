@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using inventory.core.Application.purchase_usercase;
 using inventory.core.Application.price_usercase;
+using inventory_mgt.Extensions;
 
 namespace inventory_mgt.ViewModels
 {
@@ -184,13 +185,18 @@ namespace inventory_mgt.ViewModels
 
         public void Save()
         {
+            this.
+                IsNullPurchaseCode().
+                IsEmptyPurchase().
+                IsLinesHasStore();
             services.AddPurchase(new Purchase() 
             { 
                 Code = this.PurchaseCode ,
                 Details = this.Details ,
                 InvoiceDate = this.PurchaseInvoice ,
                 PostPaid = this.PostPaid ,                                                 
-                PurchaseLines = this.PurchaseLines });
+                PurchaseLines = this.PurchaseLines 
+            });
             PurchaseLines?.ToList().ForEach(line =>
             {
                 priceService.UpdatePrice(line?.ItemUnit?.Prices ?? new List<Price>());

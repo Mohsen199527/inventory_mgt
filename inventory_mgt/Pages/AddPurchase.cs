@@ -1,4 +1,5 @@
-﻿using DevExpress.XtraBars.Docking2010;
+﻿using DevExpress.Pdf.Drawing;
+using DevExpress.XtraBars.Docking2010;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraGrid;
@@ -10,7 +11,7 @@ using System.Linq.Expressions;
 
 namespace inventory_mgt.Pages
 {
-    public partial class AddPurchase : DevExpress.XtraEditors.XtraUserControl
+    public partial class AddPurchase : XtraUserControl
     {
         private AddPurchaseViewModel ViewModel = new AddPurchaseViewModel();
 
@@ -111,71 +112,8 @@ namespace inventory_mgt.Pages
             else if (e.Column.Name == cSellPrice.Name)
             {
 
-                   var _pcc = new PopupContainerControl();
-
-                //// 
-                // cSellPriceView
-                // 
-                var cSellPriceView1 = new GridColumn();
-                cSellPriceView1.Caption = "القيمة";
-                cSellPriceView1.FieldName = "Value";
-                cSellPriceView1.Name = "cSellPriceView";
-                cSellPriceView1.Visible = true;
-                cSellPriceView1.VisibleIndex = 2;
-                // 
-                // cDiscountValueView
-                // 
-                var cDiscountValueView1 = new GridColumn();
-                cDiscountValueView1.Caption = "قيمة التخفيض";
-                cDiscountValueView1.FieldName = "Discount";
-                cDiscountValueView1.Name = "cDiscountValueView";
-                cDiscountValueView1.Visible = true;
-                cDiscountValueView1.VisibleIndex = 3;
-                // 
-                // cDiscountedPriceValueView
-                // 
-                var cDiscountedPriceValueView1 = new GridColumn();
-                cDiscountedPriceValueView1.Caption = "القيمة بعد التخفيض";
-                cDiscountedPriceValueView1.FieldName = "DiscountedPrice";
-                cDiscountedPriceValueView1.Name = "cDiscountedPriceValueView";
-                cDiscountedPriceValueView1.Visible = true;
-                cDiscountedPriceValueView1.VisibleIndex = 4;
-                //
-                //  
-                //
-                var cUnitNameValueView1 = new GridColumn();
-                cUnitNameValueView1.Caption = "الوحدة";
-                cUnitNameValueView1.FieldName = "ItemUnit.UnitName";
-                cUnitNameValueView1.Name = "cPriceNameValueView1";
-                cUnitNameValueView1.Visible = true;
-                cUnitNameValueView1.VisibleIndex = 0;
-
-
-                // 
-                // cPriceNameView
-                // 
-                var cPriceNameView1 = new GridColumn();
-                cPriceNameView1.Caption = "السعر";
-                cPriceNameView1.FieldName = "PriceName.Name";
-                cPriceNameView1.Name = "cPriceNameView";
-                cPriceNameView1.OptionsColumn.AllowEdit = false;
-                cPriceNameView1.Visible = true;
-                cPriceNameView1.VisibleIndex = 1;
-
-                var repoGvP = new GridView(); 
-                repoGvP.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { cSellPriceView1, cDiscountValueView1, cDiscountedPriceValueView1, cPriceNameView1 , cUnitNameValueView1 });
-                repoGvP.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
-                repoGvP.OptionsDetail.ShowEmbeddedDetailIndent = DevExpress.Utils.DefaultBoolean.False;
-                repoGvP.OptionsSelection.EnableAppearanceFocusedCell = false;
-                repoGvP.OptionsView.ShowGroupPanel = false;
-                repoGvP.OptionsView.ShowIndicator = false;
-
-                var gc = new GridControl();
-                _pcc.Controls.Add(gc);
-                gc.DataSource = ViewModel.GetPrices((PurchaseLine)gridView1.GetRow(e.RowHandle));
-                
-                gc.MainView = repoGvP;
-                gc.Dock = DockStyle.Fill;
+                var _pcc = new PopupContainerControl();
+                _pcc.Controls.Add(BuildGridControl());
                 _pcc.Dock = DockStyle.Fill;
                 _pcc.Width = 400;
 
@@ -194,11 +132,69 @@ namespace inventory_mgt.Pages
 
         private void GridView1_CellValueChanged(object sender, DevExpress.XtraGrid.Views.Base.CellValueChangedEventArgs e)
         {
-            if (e.Column.Name == cItemName.Name) //&& e.RowHandle < 0 )
+            if (e.Column.Name == cItemName.Name)
             {
                 ViewModel.SetDefualtItemUnit((PurchaseLine)gridView1.GetRow(gridView1.FocusedRowHandle));
                 gridView1.RefreshData();             
             }
+        }
+
+        private GridView BuildGridView()
+        {
+            var cSellPriceView1 = new GridColumn();
+            cSellPriceView1.Caption = "القيمة";
+            cSellPriceView1.FieldName = "Value";
+            cSellPriceView1.Name = "cSellPriceView";
+            cSellPriceView1.Visible = true;
+            cSellPriceView1.VisibleIndex = 2;
+
+            var cDiscountValueView1 = new GridColumn();
+            cDiscountValueView1.Caption = "قيمة التخفيض";
+            cDiscountValueView1.FieldName = "Discount";
+            cDiscountValueView1.Name = "cDiscountValueView";
+            cDiscountValueView1.Visible = true;
+            cDiscountValueView1.VisibleIndex = 3;
+
+            var cDiscountedPriceValueView1 = new GridColumn();
+            cDiscountedPriceValueView1.Caption = "القيمة بعد التخفيض";
+            cDiscountedPriceValueView1.FieldName = "DiscountedPrice";
+            cDiscountedPriceValueView1.Name = "cDiscountedPriceValueView";
+            cDiscountedPriceValueView1.Visible = true;
+            cDiscountedPriceValueView1.VisibleIndex = 4;
+
+            var cUnitNameValueView1 = new GridColumn();
+            cUnitNameValueView1.Caption = "الوحدة";
+            cUnitNameValueView1.FieldName = "ItemUnit.UnitName";
+            cUnitNameValueView1.Name = "cPriceNameValueView1";
+            cUnitNameValueView1.Visible = true;
+            cUnitNameValueView1.VisibleIndex = 0;
+
+            var cPriceNameView1 = new GridColumn();
+            cPriceNameView1.Caption = "السعر";
+            cPriceNameView1.FieldName = "PriceName.Name";
+            cPriceNameView1.Name = "cPriceNameView";
+            cPriceNameView1.OptionsColumn.AllowEdit = false;
+            cPriceNameView1.Visible = true;
+            cPriceNameView1.VisibleIndex = 1;
+
+            var repoGvP = new GridView();
+            repoGvP.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { cSellPriceView1, cDiscountValueView1, cDiscountedPriceValueView1, cPriceNameView1, cUnitNameValueView1 });
+            repoGvP.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
+            repoGvP.OptionsDetail.ShowEmbeddedDetailIndent = DevExpress.Utils.DefaultBoolean.False;
+            repoGvP.OptionsSelection.EnableAppearanceFocusedCell = false;
+            repoGvP.OptionsView.ShowGroupPanel = false;
+            repoGvP.OptionsView.ShowIndicator = false;
+
+            return repoGvP;
+        }
+
+        private GridControl BuildGridControl()
+        {
+            var gc = new GridControl();
+            gc.DataSource = ViewModel.GetPrices((PurchaseLine)gridView1.GetRow(gridView1.FocusedRowHandle));
+            gc.MainView = BuildGridView();
+            gc.Dock = DockStyle.Fill;
+            return gc;
         }
 
         private enum ButtonUI
